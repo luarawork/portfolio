@@ -270,19 +270,26 @@
   color: var(--accent-bright);
 }
 .case-card__metric::before { content: '↗'; color: var(--sig); }
-.case-card__foot { display: flex; margin-top: 4px; }
+.case-card__foot { display: flex; margin-top: 8px; }
+/* o cartão inteiro é o link; isto é a aparência de botão dentro dele */
 .case-card__cta {
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 12px;
+  font-weight: 500;
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: var(--accent-primary);
+  color: var(--bg-base);
+  background: var(--sig);
+  border-radius: var(--radius);
+  min-height: 44px;
+  padding: 0 22px;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 10px;
+  transition: filter .18s;
 }
 .case-card__cta::after { content: '→'; transition: transform .18s; }
-.case-card:hover .case-card__cta { color: var(--accent-bright); }
+.case-card:hover .case-card__cta { filter: brightness(1.12); }
 .case-card:hover .case-card__cta::after { transform: translateX(4px); }
 .case-card .tags .tag { font-size: 10.5px; padding: 5px 9px; }
 
@@ -292,8 +299,8 @@
   position: relative;
   margin-top: 36px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 28px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 24px;
 }
 .process::before {
   content: '';
@@ -305,7 +312,21 @@
   background: linear-gradient(90deg, var(--accent-secondary), var(--line-soft));
   transform-origin: 0 50%;
 }
-.process__step { position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+/* subgrid: nomes, textos, métodos e cases ficam alinhados entre as colunas */
+.process__step { position: relative; display: grid; grid-template-rows: subgrid; grid-row: span 6; row-gap: 14px; align-content: start; min-width: 0; }
+.process__marker { justify-self: start; }
+.process__art {
+  position: relative;
+  aspect-ratio: 12 / 7;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(rgba(168,196,212,.06) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(90deg, rgba(168,196,212,.06) 1px, transparent 1px) 0 0 / 20px 20px,
+    var(--bg-card);
+}
+.process__art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.process__art .strong { stroke-width: 2; }
 .process__marker {
   position: relative;
   z-index: 1;
@@ -331,19 +352,37 @@
 .process__desc { font-size: 15px; line-height: 1.6; color: var(--text-body); }
 .process__methods {
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  padding-top: 14px;
+  align-content: start;
   border-top: 1px dashed var(--line-soft);
   font-size: 14px;
   line-height: 1.45;
   color: var(--accent-primary);
 }
-.process__seen { margin-top: auto; padding-top: 6px; font-size: 13px; color: var(--text-meta); }
-.process__seen a, .recog__text a { color: var(--accent-primary); text-underline-offset: 3px; text-decoration-color: var(--accent-secondary); }
-.process__seen a:hover, .recog__text a:hover { color: var(--accent-bright); }
+.process__methods li { position: relative; padding: 9px 0 9px 17px; border-bottom: 1px solid var(--line-hair); }
+.process__methods li::before { content: ''; position: absolute; left: 0; top: 15px; width: 6px; height: 6px; border: 1px solid var(--accent-secondary); }
+.process__seen { padding-top: 6px; }
+.process__seen-label { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-meta); margin-bottom: 8px; }
+.process__seen ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.process__seen a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid color-mix(in srgb, var(--sig) 45%, transparent);
+  border-radius: var(--radius);
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: background .18s, border-color .18s;
+}
+.process__seen a::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--sig); }
+.process__seen a:hover { background: color-mix(in srgb, var(--sig) 14%, transparent); border-color: var(--sig); }
+.recog__text a { color: var(--accent-primary); text-underline-offset: 3px; text-decoration-color: var(--accent-secondary); }
+.recog__text a:hover { color: var(--accent-bright); }
 
+/* "Ferramentas e idiomas" está fora da home por enquanto; estilo mantido para voltar. */
 .toolbox__title {
   font-family: var(--serif);
   font-weight: 600;
@@ -440,7 +479,8 @@
   .hero { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 116px; }
   .hero__art--full { display: none; }
   .hero__art--compact { display: block; max-width: 420px; }
-  .process { grid-template-columns: 1fr 1fr; row-gap: 36px; }
+  .process { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .process__step:nth-child(n+3) { margin-top: 36px; }
   .process::before { display: none; }
 }
 @media (max-width: 760px) {
@@ -468,7 +508,7 @@
   .recog__grid { grid-template-columns: 1fr; gap: 12px; }
 
   /* Processo vira linha do tempo vertical */
-  .process { grid-template-columns: 1fr; gap: 30px; }
+  .process { grid-template-columns: minmax(0, 1fr); row-gap: 36px; }
   .process::before {
     display: block;
     top: 16px;
@@ -480,7 +520,9 @@
     background: linear-gradient(180deg, var(--accent-secondary), var(--line-soft));
     transform-origin: 50% 0;
   }
-  .process__step { padding-left: 50px; }
+  .process__step { display: flex; flex-direction: column; gap: 12px; padding-left: 50px; }
+  .process__step:nth-child(n+3) { margin-top: 0; }
+  .process__art { max-width: 340px; }
   .process__marker { position: absolute; left: 0; top: 0; }
   .process__name { margin-top: 2px; }
   .js #skills.reveal:not(.is-visible) .process::before { transform: scaleY(0); }
