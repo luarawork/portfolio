@@ -336,7 +336,7 @@ main { position: relative; z-index: 1; }
   padding: 30px var(--pad-x);
 }
 .footer__inner {
-  max-width: var(--maxw);
+  max-width: calc(var(--maxw) - 2 * var(--pad-x));
   margin: 0 auto;
   display: flex;
   align-items: center;
