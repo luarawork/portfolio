@@ -60,6 +60,7 @@ tokens de cor num `<style>` inline no `<head>`, mantendo o mesmo esqueleto
 | Chuvarada           | `#4FB3E8` (azul-chuva)              |
 | ITSM ServiceNow     | `#4db8a8` (verde-água)              |
 | Felines             | `#F2994B` (laranja-caramelo)        |
+| O cliente no centro | `#E58FA0` (rosa-gengibre)             |
 
 ---
 
@@ -136,8 +137,7 @@ compartilhado) e especializados em [assets/css/landing.css](assets/css/landing.c
 │   ├── jornada-integrada.html
 │   ├── chuvarada.html
 │   ├── itsm-servicenow.html
-│   └── felines.html
-├── assets/
+(all) => all.replace('└──', '├──') + all.replace('felines.html', 'cliente-no-centro.html')├── assets/
 │   ├── css/
 │   │   ├── base.css            # Esqueleto + tokens (tema navy)
 │   │   ├── landing.css         # Componentes exclusivos da home

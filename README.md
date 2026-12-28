@@ -9,7 +9,7 @@ Da pesquisa à interface, e da interface ao código, com IA.
 
 ## Sobre
 
-Portfólio pessoal com quatro cases, de trabalho real com cliente a projeto autoral de código aberto, atravessando pesquisa, design de interface, design de serviços, produto e desenvolvimento.
+Portfólio pessoal com cinco cases, de trabalho real com cliente a projeto autoral de código aberto, atravessando pesquisa, design de interface, design de serviços, produto e desenvolvimento.
 
 O site foi concebido, desenhado, codificado e publicado pela própria autora, do design ao deploy. O código deste repositório é parte da demonstração: sem framework, sem build step, com acessibilidade e design system tratados como requisito, não como enfeite.
 
@@ -18,6 +18,7 @@ O site foi concebido, desenhado, codificado e publicado pela própria autora, do
 | Case | Natureza | Resumo |
 |------|----------|--------|
 | [Jornada Integrada](https://luara.work/cases/jornada-integrada) | Cliente real | Redesenho sistêmico do onboarding de uma plataforma B2B de MDM, dissolvendo silos entre pré-venda, ativação e retenção. |
+| [O cliente no centro, sozinho](https://luara.work/cases/cliente-no-centro) | Estudo independente | Análise de um restaurante que passou o pedido para um site: 35 problemas e propostas ainda não testadas. |
 | [Jornada do Usuário em ITSM](https://luara.work/cases/itsm-servicenow) | Cliente real | Estruturação da jornada no ServiceNow, convertendo resistência em adoção estruturada e duradoura. |
 | [Chuvarada](https://luara.work/cases/chuvarada) | Projeto autoral · Open Source | Mapa de risco hidrológico em tempo real para 28.483 bairros brasileiros, com score de 1 a 10 por bairro. |
 | [Felines](https://luara.work/cases/felines) | Projeto autoral · Open Source | Plataforma educativa sobre gatos de rua, com mapa de colônias de localização protegida. 27º de 417 no Hack the Kitty 2026. |
@@ -48,8 +49,7 @@ portfolio/
 │   ├── jornada-integrada.html
 │   ├── itsm-servicenow.html
 │   ├── chuvarada.html
-│   └── felines.html
-├── assets/
+(all) => all.replace('└──', '├──') + all.replace('felines.html', 'cliente-no-centro.html')├── assets/
 │   ├── css/                # base · landing · case
 │   ├── js/                 # site.js
 │   ├── chuvarada/          # capturas do produto
