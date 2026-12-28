@@ -40,10 +40,6 @@
   --nav-bg:rgba(10,24,38,.86); --grid-rgb:79,179,232;
   --serif:'Playfair Display',Georgia,serif;
 }
-/* This case's sidebar has 5 fields (not 4) */
-.case-meta { grid-template-columns: repeat(5, 1fr); }
-@media (max-width: 760px) { .case-meta { grid-template-columns: 1fr 1fr; } }
-
 /* ── Figuras (telas do produto) ── */
 .case-figure { margin: 28px 0; }
 .case-figure img {
@@ -127,28 +123,13 @@
       <span class="tag">Open Source</span>
       <span class="tag">Social impact</span>
     </div>
-    <div class="case-meta">
-      <div class="case-meta__item">
-        <p class="case-meta__label">Type</p>
-        <p class="case-meta__value">Real project<br>Public product</p>
-      </div>
-      <div class="case-meta__item">
-        <p class="case-meta__label">Product</p>
-        <p class="case-meta__value">Web app (PWA)<br>2024–2025</p>
-      </div>
-      <div class="case-meta__item">
-        <p class="case-meta__label">Focus</p>
-        <p class="case-meta__value">Hydrological risk<br>at national scale</p>
-      </div>
-      <div class="case-meta__item">
-        <p class="case-meta__label">Method</p>
-        <p class="case-meta__value">Open data, weighted model,<br>IBGE centroid</p>
-      </div>
-      <div class="case-meta__item">
-        <p class="case-meta__label">Principle</p>
-        <p class="case-meta__value">Public data + product decisions<br><strong>= real protection tool</strong></p>
-      </div>
-    </div>
+    <dl class="case-summary">
+      <div class="case-summary__row"><dt>Problem</dt><dd>Alerts are issued by municipality: someone living on a hillside can’t tell whether the risk is on their own street.</dd></div>
+      <div class="case-summary__row"><dt>My role</dt><dd>Own project: product, design and code, built and maintained by me</dd></div>
+      <div class="case-summary__row"><dt>Duration</dt><dd>2024–2025</dd></div>
+      <div class="case-summary__row"><dt>Scale</dt><dd>28,483 Brazilian neighborhoods</dd></div>
+      <div class="case-summary__row case-summary__row--result"><dt>Result</dt><dd>Public product, live and open source</dd></div>
+    </dl>
   </header>
 
   <!-- ── THE PROBLEM ── -->

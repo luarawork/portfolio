@@ -35,19 +35,18 @@
 }
 .case-hero__tags { margin-bottom: 44px; }
 
-/* Grade de metadados (Papel / Times / Métodos / Resultado) */
-.case-meta {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
-  border-top: 1px solid var(--line-soft); padding-top: 28px; margin-bottom: 8px;
+/* Resumo no topo (Problema / Meu papel / Duração / Escala / Resultado) */
+.case-summary { border-top: 1px solid var(--line-soft); margin-bottom: 8px; }
+.case-summary__row {
+  display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: baseline;
+  padding: 14px 0; border-bottom: 1px solid var(--line-hair);
 }
-.case-meta__item { padding-right: 24px; }
-.case-meta__item + .case-meta__item { border-left: 1px solid var(--line-hair); padding-left: 24px; }
-.case-meta__label {
-  font-family: var(--mono); font-size: 10px; letter-spacing: .15em; text-transform: uppercase;
-  color: var(--accent-secondary); margin-bottom: 8px;
+.case-summary dt {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent-primary);
 }
-.case-meta__value { font-size: 13.5px; color: var(--text-body); line-height: 1.5; }
-.case-meta__value strong { color: var(--accent-primary); font-weight: 500; }
+.case-summary dd { font-size: 15.5px; line-height: 1.6; color: var(--text-body); max-width: 62ch; }
+.case-summary__row--result dd { color: var(--text-primary); font-weight: 500; }
 
 /* ---- Seção de case --------------------------------------------------------- */
 .case-section { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 64px var(--pad-x); border-top: 1px solid var(--line-hair); }
@@ -171,9 +170,7 @@
 
 /* ---- Responsivo ------------------------------------------------------------ */
 @media (max-width: 760px) {
-  .case-meta { grid-template-columns: 1fr 1fr; gap: 20px 0; }
-  .case-meta__item:nth-child(odd) { padding-left: 0; border-left: none; }
-  .case-meta__item:nth-child(even) { padding-left: 20px; }
+  .case-summary__row { grid-template-columns: 1fr; gap: 4px; }
   .lead-cols { grid-template-columns: 1fr; gap: 18px; }
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
   .metric--hero { grid-template-columns: 1fr; gap: 20px; }

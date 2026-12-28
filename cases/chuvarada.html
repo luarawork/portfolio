@@ -40,10 +40,6 @@
   --nav-bg:rgba(10,24,38,.86); --grid-rgb:79,179,232;
   --serif:'Playfair Display',Georgia,serif;
 }
-/* Ficha lateral deste case tem 5 campos (não 4) */
-.case-meta { grid-template-columns: repeat(5, 1fr); }
-@media (max-width: 760px) { .case-meta { grid-template-columns: 1fr 1fr; } }
-
 /* ── Figuras (telas do produto) ── */
 .case-figure { margin: 28px 0; }
 .case-figure img {
@@ -128,28 +124,13 @@
       <span class="tag">Open Source</span>
       <span class="tag">Impacto social</span>
     </div>
-    <div class="case-meta">
-      <div class="case-meta__item">
-        <p class="case-meta__label">Tipo</p>
-        <p class="case-meta__value">Projeto real<br>Produto público</p>
-      </div>
-      <div class="case-meta__item">
-        <p class="case-meta__label">Produto</p>
-        <p class="case-meta__value">Web app (PWA)<br>2024–2025</p>
-      </div>
-      <div class="case-meta__item">
-        <p class="case-meta__label">Foco</p>
-        <p class="case-meta__value">Risco hidrológico<br>em escala nacional</p>
-      </div>
-      <div class="case-meta__item">
-        <p class="case-meta__label">Método</p>
-        <p class="case-meta__value">Open data, modelo ponderado,<br>centróide IBGE</p>
-      </div>
-      <div class="case-meta__item">
-        <p class="case-meta__label">Princípio</p>
-        <p class="case-meta__value">Dado público + decisão de produto<br><strong>= ferramenta de proteção real</strong></p>
-      </div>
-    </div>
+    <dl class="case-summary">
+      <div class="case-summary__row"><dt>Problema</dt><dd>Os alertas chegam por município: quem mora numa encosta não sabe se o risco é na própria rua.</dd></div>
+      <div class="case-summary__row"><dt>Meu papel</dt><dd>Projeto autoral: produto, design e código, construído e mantido por mim</dd></div>
+      <div class="case-summary__row"><dt>Duração</dt><dd>2024–2025</dd></div>
+      <div class="case-summary__row"><dt>Escala</dt><dd>28.483 bairros brasileiros</dd></div>
+      <div class="case-summary__row case-summary__row--result"><dt>Resultado</dt><dd>Produto público em produção e open source</dd></div>
+    </dl>
   </header>
 
   <!-- ── O PROBLEMA ── -->
