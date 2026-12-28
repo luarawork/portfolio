@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Felines — Plataforma educativa sobre gatos callejeros · Luara Oliveira</title>
+<meta name="description" content="Plataforma para quien todavía no quiere a los gatos: guía educativa y mapa de colonias con ubicación protegida. 27º de 417 en el Hack the Kitty 2026."/>
+<link rel="canonical" href="https://luara.work/es/cases/felines.html"/>
+
+<link rel="alternate" hreflang="pt-BR" href="https://luara.work/cases/felines.html"/>
+<link rel="alternate" hreflang="en" href="https://luara.work/en/cases/felines.html"/>
+<link rel="alternate" hreflang="es" href="https://luara.work/es/cases/felines.html"/>
+<link rel="alternate" hreflang="x-default" href="https://luara.work/cases/felines.html"/>
+
+<meta property="og:type" content="article"/>
+<meta property="og:locale" content="es_ES"/>
+<meta property="og:title" content="Felines — Guía educativa y mapa de colonias · Luara Oliveira"/>
+<meta property="og:description" content="Plataforma para quien todavía no quiere a los gatos: guía educativa y mapa de colonias con ubicación protegida. 27º de 417 en el Hack the Kitty 2026."/>
+<meta property="og:image" content="https://luara.work/assets/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/case.css"/>
+
+<!-- ── Cor-assinatura: laranja-caramelo, tirado da identidade do Felines ── -->
+<style>
+:root {
+  --bg-base:#1b100a; --bg-card:#2a180f; --bg-hover:#3a2217;
+  --accent-primary:#F2994B; --accent-bright:#F2AE72; --accent-secondary:#DA8433;
+  --text-primary:#f8efe8; --text-body:#d3bcad; --text-meta:#bba293;
+  --line-soft:rgba(242,153,75,.24); --line-hair:rgba(242,153,75,.11);
+  --tint-accent:rgba(242,153,75,.07); --tint-strong:rgba(242,153,75,.15);
+  --nav-bg:rgba(27,16,10,.88); --grid-rgb:242,153,75;
+  --serif:'Playfair Display',Georgia,serif;
+}
+.card__alt { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line-hair); font-size: 13.5px; line-height: 1.6; color: var(--text-meta); }
+.card__list { list-style: disc; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 14.5px; line-height: 1.55; color: var(--text-body); }
+.card__list li::marker { color: var(--accent-primary); }
+.case-video { aspect-ratio: 16 / 9; margin: 28px 0 24px; border: 1px solid var(--line-soft); border-radius: var(--radius); overflow: hidden; background: var(--bg-card); }
+.case-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+.case-links { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Luara Oliveira",
+  "jobTitle": "UX/UI Designer",
+  "url": "https://luara.work/",
+  "sameAs": [
+    "https://www.linkedin.com/in/luarawork/",
+    "https://github.com/luarawork",
+    "https://www.behance.net/luarawork",
+    "https://medium.com/@luarawork"
+  ]
+}
+</script>
+</head>
+
+<body>
+<a class="skip-link" href="#content">Saltar al contenido</a>
+
+<nav class="nav" aria-label="Navegación principal">
+  <div class="nav__inner">
+  <a class="nav__brand" href="../index.html">Luara Oliveira</a>
+  <div class="nav__right">
+    <div class="nav__socials">
+      <a class="icon-btn" href="https://www.linkedin.com/in/luarawork/" target="_blank" rel="noopener" aria-label="LinkedIn (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.8 0 0 .78 0 1.74v20.52C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.74V1.74C24 .78 23.2 0 22.22 0z"/></svg></a>
+      <a class="icon-btn" href="https://github.com/luarawork" target="_blank" rel="noopener" aria-label="GitHub (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.37.5 0 5.78 0 12.29c0 5.21 3.44 9.63 8.2 11.19.6.11.82-.25.82-.57 0-.28-.01-1.02-.02-2-3.34.71-4.04-1.58-4.04-1.58-.55-1.36-1.33-1.73-1.33-1.73-1.09-.73.08-.71.08-.71 1.2.08 1.84 1.21 1.84 1.21 1.07 1.8 2.81 1.28 3.5.98.11-.76.42-1.28.76-1.57-2.67-.3-5.47-1.31-5.47-5.83 0-1.29.47-2.34 1.24-3.17-.12-.3-.54-1.52.12-3.16 0 0 1.01-.32 3.3 1.21a11.6 11.6 0 0 1 6 0c2.28-1.53 3.29-1.21 3.29-1.21.66 1.64.24 2.86.12 3.16.77.83 1.23 1.88 1.23 3.17 0 4.53-2.81 5.52-5.49 5.81.43.36.81 1.08.81 2.18 0 1.58-.01 2.85-.01 3.24 0 .32.21.69.83.57A12.02 12.02 0 0 0 24 12.29C24 5.78 18.63.5 12 .5z"/></svg></a>
+      <a class="icon-btn" href="https://medium.com/@luarawork" target="_blank" rel="noopener" aria-label="Medium (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg></a>
+      <a class="icon-btn" href="https://www.behance.net/luarawork" target="_blank" rel="noopener" aria-label="Behance (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 8.6c.5 0 .96.04 1.38.13.42.08.77.22 1.07.42.3.2.53.46.7.8.16.34.24.76.24 1.27 0 .55-.13 1-.38 1.37-.25.36-.62.66-1.1.88.66.2 1.16.53 1.5 1 .33.47.5 1.04.5 1.7 0 .54-.1 1-.32 1.4-.2.4-.49.72-.84.97-.36.25-.77.43-1.23.55-.46.12-.93.18-1.4.18H2V8.6h6.2zm-.37 4.04c.42 0 .76-.1 1.03-.3.27-.2.4-.53.4-.97 0-.25-.04-.45-.13-.6a.94.94 0 0 0-.36-.37 1.5 1.5 0 0 0-.5-.18 3.4 3.4 0 0 0-.6-.05H4.84v2.47h2.99zm.16 4.24c.23 0 .45-.02.66-.07.2-.04.39-.12.54-.23.15-.1.28-.25.37-.43.09-.18.13-.41.13-.69 0-.54-.15-.93-.46-1.16-.3-.23-.71-.34-1.22-.34h-3.4v2.92h3.38zM16.4 16.6c.36.35.88.52 1.55.52.48 0 .9-.12 1.25-.36.35-.24.56-.5.64-.76h2.05c-.33 1.02-.83 1.74-1.51 2.18-.68.44-1.5.66-2.46.66-.67 0-1.27-.1-1.81-.32a3.8 3.8 0 0 1-1.37-.92 4.1 4.1 0 0 1-.86-1.42 5.2 5.2 0 0 1-.3-1.82c0-.64.1-1.24.31-1.78.2-.55.5-1.02.88-1.42.38-.4.83-.71 1.36-.94a4.5 4.5 0 0 1 1.78-.34c.71 0 1.33.14 1.86.41.53.28.96.65 1.3 1.12.34.47.58 1 .73 1.6.15.6.2 1.22.16 1.88h-6.1c0 .68.23 1.25.6 1.6zm2.72-4.36c-.28-.31-.74-.48-1.32-.48-.38 0-.7.07-.95.2-.25.13-.46.29-.61.48-.15.19-.26.39-.32.6-.06.21-.1.4-.11.57h3.78c-.06-.59-.25-1.04-.47-1.37zM15 8.9h4.74v1.16H15V8.9z"/></svg></a>
+    </div>
+    <div class="lang" role="group" aria-label="Seleccionar idioma">
+      <a href="../../cases/felines.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../../en/cases/felines.html" hreflang="en" lang="en">EN</a>
+      <a href="felines.html" hreflang="es" aria-current="true" lang="es">ES</a>
+    </div>
+  </div>
+  </div>
+</nav>
+
+<main id="content">
+
+  <a class="case-fab" href="../index.html#cases">Portafolio</a>
+  <header class="case-hero">
+    <div class="case-hero__top">
+      <span class="selo selo--autoral">Proyecto propio · Open Source</span>
+      <span class="case-hero__track">Producto · UX/UI · Full-stack</span>
+    </div>
+    <h1 class="case-hero__title">Felines: para quien <em>todavía no</em> quiere a los gatos</h1>
+    <div class="case-hero__tags tags" aria-label="Disciplinas tratadas">
+      <span class="tag">Investigación</span><span class="tag">Contenido educativo</span><span class="tag">Mapa colaborativo</span><span class="tag">Seguridad</span><span class="tag">Open Source</span>
+    </div>
+    <dl class="case-summary">
+      <div class="case-summary__row"><dt>Problema</dt><dd>Los gatos callejeros generan conflictos entre vecinos, y las plataformas que evalué solo hablan con quien ya se preocupa por ellos.</dd></div>
+      <div class="case-summary__row"><dt>Mi rol</dt><dd>Proyecto individual: producto, investigación, diseño, base de datos y código, con Claude Code en la implementación</dd></div>
+      <div class="case-summary__row"><dt>Duración</dt><dd>12 días de desarrollo (del 24 de junio al 5 de julio de 2026)</dd></div>
+      <div class="case-summary__row"><dt>Escala</dt><dd>21 rutas, 26 tablas con control de acceso por fila y 19 artículos en PT y EN</dd></div>
+      <div class="case-summary__row case-summary__row--result"><dt>Resultado</dt><dd>27º de 417 en el Hack the Kitty 2026</dd></div>
+    </dl>
+  </header>
+
+  <section class="case-section reveal" aria-labelledby="prob">
+    <h2 class="case-title" id="prob">El problema</h2>
+    <div class="prose">
+      <p>Se estima que 10 millones de gatos viven en las calles de Brasil (OMS/WSPA). Las seis plataformas que evalué hablan con quien ya los cuida, dona o adopta.</p>
+      <p>Faltaba hablar con quien vive al lado y se molesta con el olor, con quien pasa y siente curiosidad, con quien quiere ayudar y no sabe por dónde empezar. Antes del proyecto yo no sabía qué era una colonia, y usé ese vacío como persona principal.</p>
+      <p>Por eso Felines es primero una plataforma educativa. Explica por qué retirar a los gatos no funciona y qué resuelve la esterilización. Solo después ofrece una acción: informar un avistamiento, registrar una colonia o empezar a cuidarla.</p>
+    </div>
+  </section>
+
+  <section class="case-section case-section--band reveal" aria-labelledby="dec">
+    <h2 class="case-title" id="dec">Decisiones</h2>
+    <div class="grid-2">
+      <div class="card"><h3 class="card__title">Empezar por la guía</h3><p class="card__text">Quien nunca oyó hablar de una colonia se perdería en un mapa vacío.</p><p class="card__alt">Descartado: abrir directo en el mapa.</p></div>
+      <div class="card"><h3 class="card__title">Convencer con hechos</h3><p class="card__text">El llamado emocional aleja a quien se resiste. “Retirar gatos no funciona” convence más que “los gatos merecen amor”.</p><p class="card__alt">Descartado: campañas del tipo “salva a los gatitos”.</p></div>
+      <div class="card"><h3 class="card__title">Actuar antes de crear cuenta</h3><p class="card__text">Quien tiene un gato herido no puede detenerse a registrarse.</p><p class="card__alt">Descartado: exigir inicio de sesión para cualquier acción.</p></div>
+      <div class="card"><h3 class="card__title">Reportar situaciones, nunca personas</h3><p class="card__text">Identificar vecinos crearía más conflicto. Un delito va al canal oficial, no a una app.</p><p class="card__alt">Descartado: denuncias que identifican a quien maltrata.</p></div>
+      <div class="card"><h3 class="card__title">Reconocimiento sin ranking</h3><p class="card__text">Ya existe conflicto entre cuidadores, y la competencia lo aumentaría.</p><p class="card__alt">Descartado: clasificación pública e insignias competitivas.</p></div>
+      <div class="card"><h3 class="card__title">Varios cuidadores, sin dueño</h3><p class="card__text">Las colonias reales las cuidan redes informales de vecinos.</p><p class="card__alt">Descartado: un perfil “dueño” con permisos exclusivos.</p></div>
+    </div>
+  </section>
+
+  <section class="case-section reveal" aria-labelledby="sec">
+    <h2 class="case-title" id="sec">Seguridad</h2>
+    <div class="prose"><p>El producto mapea dónde viven animales vulnerables. Una ubicación exacta en malas manos es un riesgo físico, así que la precisión cambia según el vínculo de quien mira.</p></div>
+    <dl class="case-summary" style="margin:28px 0">
+      <div class="case-summary__row"><dt>Sin cuenta</dt><dd>Aproximación de unos 500 m, con un círculo de incertidumbre visible en el mapa</dd></div>
+      <div class="case-summary__row"><dt>Con cuenta</dt><dd>Aproximación de unos 100 m</dd></div>
+      <div class="case-summary__row"><dt>Quien cuida la colonia</dt><dd>Ubicación exacta, mediante una función en la base de datos que verifica el vínculo en cada consulta</dd></div>
+    </dl>
+    <div class="prose"><p>La regla vive en la base de datos, no en la pantalla: las columnas con la posición exacta están bloqueadas por permisos. En las pruebas con la clave pública, la petición directa fue rechazada.</p></div>
+    <div class="grid-3" style="margin-top:28px">
+      <div class="card"><h3 class="card__title">Acceso por fila</h3><p class="card__text">Row Level Security en las 26 tablas, sin ninguna política que lo permita todo.</p></div>
+      <div class="card"><h3 class="card__title">Revisión de Aikido</h3><p class="card__text">Dos fallas señaladas y corregidas: path traversal en la subida de archivos (alta) y SSRF en la geocodificación (baja).</p></div>
+      <div class="card"><h3 class="card__title">Abuso</h3><p class="card__text">Reportes limitados a 10 por hora sin cuenta y 30 con cuenta. Las notificaciones usan texto fijo, para no volverse un canal de spam.</p></div>
+    </div>
+  </section>
+
+  <section class="case-section case-section--band reveal" aria-labelledby="ai">
+    <h2 class="case-title" id="ai">Cómo usé IA</h2>
+    <div class="prose"><p>Hice el proyecto individualmente, con Claude Code escribiendo el código bajo mi dirección.</p></div>
+    <div class="grid-2" style="margin-top:28px">
+      <div class="card"><h3 class="card__title">Lo que fue mío</h3><ul class="card__list"><li>La idea y el público: quien todavía no quiere a los gatos</li><li>Investigación en fuentes públicas y curaduría de 14 contactos de Natal, Brasil</li><li>Decisiones de producto, contenido e identidad visual</li><li>Modelado de la base de datos y protección de la ubicación</li><li>Revisión y aprobación del código, los textos y las traducciones</li></ul></div>
+      <div class="card"><h3 class="card__title">Lo que hizo la IA</h3><ul class="card__list"><li>Claude Code: código en Next.js y TypeScript y el SQL de las migraciones</li><li>Claude Code: borradores de artículos y traducciones</li><li>Claude Code: auditorías de seguridad y accesibilidad</li><li>Claude.ai: apoyo en la planificación y la documentación</li><li>Generación de video: el gato asistente, a partir de mi prompt</li></ul></div>
+    </div>
+  </section>
+
+  <section class="case-section reveal" aria-labelledby="res">
+    <h2 class="case-title" id="res">Resultado</h2>
+    <div class="prose">
+      <p><strong>27º puesto entre 417 proyectos en el Hack the Kitty 2026, con la nota máxima en Seguridad y Relevancia del Tema.</strong></p>
+      <p>Todavía no hay versión publicada en la web. El video de abajo muestra el producto funcionando.</p>
+    </div>
+    <div class="case-video">
+      <iframe src="https://www.youtube-nocookie.com/embed/lm37b4Qs99g" title="Video de demostración de Felines" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+    <div class="case-links">
+      <a class="btn btn--fill" href="https://youtu.be/lm37b4Qs99g" target="_blank" rel="noopener">Ver en YouTube</a>
+      <a class="btn" href="https://github.com/luarawork/felines" target="_blank" rel="noopener">Código en GitHub</a>
+      <a class="btn" href="https://github.com/luarawork/felines/wiki" target="_blank" rel="noopener">Wiki del proyecto (en inglés)</a>
+    </div>
+  </section>
+
+  <section class="case-closing reveal" aria-labelledby="fim">
+    <div class="case-closing__inner">
+      <h2 class="case-closing__eyebrow" id="fim">La idea detrás</h2>
+      <p class="case-closing__quote">Dominar el mundo no es convencer a quien ya está convencido. Es conquistar a quien todavía se resiste.</p>
+      <div class="case-closing__rule"></div>
+      <p class="case-closing__text">Así leí el tema del hackathon, y esa lectura guio todo el producto.</p>
+      <div class="case-closing__links">
+        <a class="btn" href="../index.html#cases">← Todos los casos</a>
+        <a class="btn btn--fill" href="jornada-integrada.html">Siguiente: Jornada Integrada →</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <p>© 2026 Luara Oliveira</p>
+    <p>Diseñado, programado y publicado por mí.</p>
+  </div>
+</footer>
+
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>
