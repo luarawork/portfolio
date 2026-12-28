@@ -53,7 +53,6 @@ tokens de cor num `<style>` inline no `<head>`, mantendo o mesmo esqueleto
 | Jornada Integrada   | `#c9a961` (dourado)                |
 | Chuvarada           | `#4FB3E8` (azul-chuva)              |
 | ITSM ServiceNow     | `#4db8a8` (verde-água)              |
-| Watcher             | `#F5D407` (amarelo)                 |
 
 ---
 
@@ -125,8 +124,7 @@ compartilhado) e especializados em [assets/css/landing.css](assets/css/landing.c
 ├── cases/                      # Páginas de case (PT)
 │   ├── jornada-integrada.html
 │   ├── chuvarada.html
-│   ├── itsm-servicenow.html
-│   └── watcher.html
+│   └── itsm-servicenow.html
 ├── assets/
 │   ├── css/
 │   │   ├── base.css            # Esqueleto + tokens (tema navy)

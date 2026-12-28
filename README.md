@@ -9,7 +9,7 @@ Da pesquisa à interface, e da interface ao código, com IA.
 
 ## Sobre
 
-Portfólio pessoal com quatro cases, de trabalho real com cliente a projeto autoral de código aberto, atravessando pesquisa, design de interface, design de serviços, produto e desenvolvimento.
+Portfólio pessoal com três cases, de trabalho real com cliente a projeto autoral de código aberto, atravessando pesquisa, design de interface, design de serviços, produto e desenvolvimento.
 
 O site foi concebido, desenhado, codificado e publicado pela própria autora, do design ao deploy. O código deste repositório é parte da demonstração: sem framework, sem build step, com acessibilidade e design system tratados como requisito, não como enfeite.
 
@@ -18,7 +18,6 @@ O site foi concebido, desenhado, codificado e publicado pela própria autora, do
 | Case | Natureza | Resumo |
 |------|----------|--------|
 | [Jornada Integrada](https://luara.work/cases/jornada-integrada) | Cliente real | Redesenho sistêmico do onboarding de uma plataforma B2B de MDM, dissolvendo silos entre pré-venda, ativação e retenção. |
-| [Watcher](https://luara.work/cases/watcher) | Projeto conceitual | App que reúne o que você assiste nas diferentes plataformas de streaming em um só lugar, com descoberta guiada por contexto. |
 | [Jornada do Usuário em ITSM](https://luara.work/cases/itsm-servicenow) | Cliente real | Estruturação da jornada no ServiceNow, convertendo resistência em adoção estruturada e duradoura. |
 | [Chuvarada](https://luara.work/cases/chuvarada) | Projeto autoral · Open Source | Mapa de risco hidrológico em tempo real para 28.483 bairros brasileiros, com score de 1 a 10 por bairro. |
 
@@ -46,7 +45,6 @@ portfolio/
 ├── es/                     # Versão em espanhol (index + cases)
 ├── cases/
 │   ├── jornada-integrada.html
-│   ├── watcher.html
 │   ├── itsm-servicenow.html
 │   └── chuvarada.html
 ├── assets/

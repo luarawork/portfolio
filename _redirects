@@ -1,0 +1,9 @@
+# Case Watcher removido: URLs antigas vão para a home no idioma correspondente.
+/cases/watcher.html        /      301
+/cases/watcher             /      301
+/en/cases/watcher.html     /en/   301
+/en/cases/watcher          /en/   301
+/es/cases/watcher.html     /es/   301
+/es/cases/watcher          /es/   301
+# Rascunho antigo que continua no repositório: "!" força o redirecionamento mesmo com o arquivo presente.
+/uploads/watcher-case-study.html   /   301!
