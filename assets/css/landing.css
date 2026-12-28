@@ -210,18 +210,6 @@
 }
 .case-card:nth-child(even) .case-card__cover { order: 2; border-right: none; border-left: 1px solid var(--line-soft); }
 
-/* Capa tipográfica (cases que ainda não têm desenho) */
-.case-card__wordmark {
-  font-family: 'DM Serif Display', Georgia, serif;
-  font-weight: 400;
-  font-style: italic;
-  font-size: clamp(34px, 5vw, 52px);
-  line-height: .98;
-  letter-spacing: -.01em;
-  color: color-mix(in srgb, var(--sig) 70%, transparent);
-  padding: 0 32px 30px;
-  text-wrap: balance;
-}
 .case-card__track {
   position: absolute;
   top: 26px;
@@ -233,18 +221,32 @@
   color: color-mix(in srgb, var(--sig) 75%, var(--text-meta));
 }
 
+/* Legenda da capa */
+.case-card__note {
+  position: absolute;
+  right: 32px;
+  bottom: 20px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .06em;
+  color: var(--text-meta);
+}
+
 /* Capa desenhada */
 .case-card__art {
   position: absolute;
-  inset: 52px 20px 20px;
+  inset: 52px 20px 42px;
   width: calc(100% - 40px);
-  height: calc(100% - 72px);
+  height: calc(100% - 94px);
 }
 .case-card__art.draw .paper { fill: color-mix(in srgb, var(--sig) 10%, var(--bg-base)); }
 .case-card__art.draw .ink    { stroke: color-mix(in srgb, var(--sig) 55%, transparent); }
 .case-card__art.draw .strong { stroke: var(--sig); stroke-width: 2.25; transition: stroke-width .2s ease; }
 .case-card__art.draw .dot    { fill: var(--sig); stroke: none; }
 .case-card__art.draw text    { fill: color-mix(in srgb, var(--sig) 45%, var(--text-primary)); font-size: 13px; }
+.case-card__art.draw .dash  { stroke-dasharray: 4 5; }
+.case-card__art.draw .cell  { fill: var(--sig); }
+.case-card__art.draw .river { stroke: var(--text-primary); stroke-width: 3; opacity: .5; }
 .case-card:hover .case-card__art.draw .strong { stroke-width: 3.5; }
 
 .case-card__body { padding: 32px 36px; display: flex; flex-direction: column; justify-content: center; gap: 14px; min-width: 0; }
@@ -459,8 +461,8 @@
   }
   .case-card__body { padding: 22px 22px 24px; }
   .case-card__track { top: 24px; left: 26px; }
-  .case-card__wordmark { padding: 0 26px 24px; }
-  .case-card__art { inset: 48px 8px 12px; width: calc(100% - 16px); height: calc(100% - 60px); }
+  .case-card__note { right: 24px; bottom: 16px; }
+  .case-card__art { inset: 46px 8px 30px; width: calc(100% - 16px); height: calc(100% - 76px); }
   .case-card__art.draw text { font-size: 18px; }
 
   .recog__grid { grid-template-columns: 1fr; gap: 12px; }
