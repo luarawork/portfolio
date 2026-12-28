@@ -34,7 +34,7 @@
 :root {
   --bg-base:#081c1a; --bg-card:#0f2926; --bg-hover:#143430;
   --accent-primary:#4db8a8; --accent-bright:#6dd0c0; --accent-secondary:#4db8a8;
-  --text-primary:#e8f0ee; --text-body:#a3b8b3; --text-meta:#8aa39d;
+  --text-primary:#e8f0ee; --text-body:#c0d1cd; --text-meta:#a6bcb7;
   --line-soft:rgba(77,184,168,.20); --line-hair:rgba(77,184,168,.09);
   --tint-accent:rgba(77,184,168,.07); --tint-strong:rgba(77,184,168,.13);
   --nav-bg:rgba(8,28,26,.86); --grid-rgb:77,184,168;
@@ -58,7 +58,7 @@
 </script>
 </head>
 
-<body>
+<body class="case">
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
 <nav class="nav" aria-label="Navegação principal">
@@ -83,6 +83,17 @@
 <main id="conteudo">
 
   <a class="case-fab" href="../index.html#cases">Portfólio</a>
+  <nav class="case-index" aria-label="Neste case">
+    <p class="case-index__title">Neste case</p>
+    <ol>
+      <li><a href="#ctx" data-sec="ctx">Contexto</a></li>
+      <li><a href="#find" data-sec="find">Descobertas</a></li>
+      <li><a href="#do" data-sec="do">O que fiz</a></li>
+      <li><a href="#prio" data-sec="prio">Priorização</a></li>
+      <li><a href="#chg" data-sec="chg">O que mudou</a></li>
+      <li><a href="#learn" data-sec="learn">Aprendizado</a></li>
+    </ol>
+  </nav>
   <header class="case-hero">
     <div class="case-hero__top">
       <span class="selo selo--real">Cliente real</span>
@@ -167,6 +178,27 @@
   <section class="case-section reveal" aria-labelledby="chg">
     <h2 class="case-title" id="chg">O que mudou</h2>
     <div class="prose"><p>A satisfação no NPS interno subiu 20%. Também observamos mais uso do portal e menos redesignações, reaberturas e chamados mal classificados.</p></div>
+    <figure class="bpd" aria-label="Antes e depois de um chamado">
+      <div class="bpd__lane">
+        <p class="bpd__name">Antes</p>
+        <ol class="bpd__flow">
+          <li>O usuário descreve o problema com as próprias palavras</li>
+          <li>Precisa adivinhar o template certo</li>
+          <li>O chamado passa de um grupo para outro</li>
+          <li>Atrasa e às vezes é reaberto</li>
+        </ol>
+      </div>
+      <div class="bpd__lane bpd__lane--after">
+        <p class="bpd__name">Depois</p>
+        <ol class="bpd__flow">
+          <li class="bpd__on">O usuário descreve o problema com as próprias palavras</li>
+          <li class="bpd__on">As palavras levam ao template correto, sem campos que não ajudavam</li>
+          <li class="bpd__on">Menos redesignações e chamados mal classificados</li>
+          <li class="bpd__on">Menos reaberturas e mais uso do portal</li>
+        </ol>
+      </div>
+      <figcaption class="bp-caption">Diagrama ilustrativo</figcaption>
+    </figure>
   </section>
 
   <section class="case-section case-section--band reveal" aria-labelledby="learn">

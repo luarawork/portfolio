@@ -34,23 +34,13 @@
 :root {
   --bg-base:#0d1f1a; --bg-card:#142b25; --bg-hover:#1a3830;
   --accent-primary:#c9a961; --accent-bright:#dcc07f; --accent-secondary:#c9a961;
-  --text-primary:#f4f1e8; --text-body:#b8c2bc; --text-meta:#93a39a;
+  --text-primary:#f4f1e8; --text-body:#cdd5d0; --text-meta:#abbab2;
   --line-soft:rgba(201,169,97,.20); --line-hair:rgba(201,169,97,.09);
   --tint-accent:rgba(201,169,97,.07); --tint-strong:rgba(201,169,97,.14);
   --nav-bg:rgba(13,31,26,.86); --grid-rgb:201,169,97;
   --serif:'Playfair Display',Georgia,serif;
 }
-/* Visuais bespoke deste case (diagrama de carga + blueprint em camadas) */
-.load-diagram { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-.load-col__label { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-meta); margin-bottom: 12px; }
-.load-col--new .load-col__label { color: var(--accent-primary); }
-.load-col__head { font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--text-primary); margin-bottom: 20px; }
-.load-bars { position: relative; height: 132px; margin-bottom: 18px; }
-.load-bar { position: absolute; border-radius: 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--bg-base); font-size: 9.5px; line-height: 1.25; padding: 2px; }
-.load-bar small { opacity: .8; font-size: 8.5px; }
-.load-col__note { font-size: 12.5px; line-height: 1.6; color: var(--text-meta); font-style: italic; }
-.load-col--new .load-col__note { color: var(--accent-primary); }
-
+/* Blueprint em camadas deste case */
 .bp { background: var(--bg-base); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 30px 26px; }
 .bp__row { display: grid; grid-template-columns: 130px repeat(4, 1fr); gap: 12px; align-items: center; }
 .bp__row + .bp__row { margin-top: 10px; }
@@ -68,7 +58,6 @@
 .bp__legend-item { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-body); }
 .bp__chip { width: 18px; height: 10px; border-radius: 2px; background: var(--accent-primary); }
 @media (max-width: 760px) {
-  .load-diagram { grid-template-columns: 1fr; gap: 28px; }
   .bp { overflow-x: auto; }
   .bp__row { grid-template-columns: 92px repeat(4, minmax(64px,1fr)); min-width: 460px; }
 }
@@ -90,7 +79,7 @@
 </script>
 </head>
 
-<body>
+<body class="case">
 <a class="skip-link" href="#conteudo">Skip to content</a>
 
 <!-- ── NAV (esqueleto compartilhado) ── -->
@@ -117,6 +106,18 @@
 
   <!-- ── HERO ── -->
   <a class="case-fab" href="../index.html#cases">Portfolio</a>
+  <nav class="case-index" aria-label="In this case">
+    <p class="case-index__title">In this case</p>
+    <ol>
+      <li><a href="#ctx" data-sec="ctx">Context</a></li>
+      <li><a href="#met" data-sec="met">Method</a></li>
+      <li><a href="#ins" data-sec="ins">Insight</a></li>
+      <li><a href="#sol" data-sec="sol">Blueprint</a></li>
+      <li><a href="#imp" data-sec="imp">Impact</a></li>
+      <li><a href="#sis" data-sec="sis">In the system</a></li>
+      <li><a href="#fim" data-sec="fim">Learning</a></li>
+    </ol>
+  </nav>
   <header class="case-hero">
     <div class="case-hero__top">
       <span class="selo selo--real">Real client</span>
@@ -144,7 +145,8 @@
     <h2 class="case-title" id="ctx">The symptom and the system</h2>
     <div class="lead-cols prose">
       <div>
-        <p>The platform is a corporate MDM, contracted by companies to manage fleets of mobile devices. The diversity of clients was extreme: large enterprises, tech companies, public agencies, school networks, banks, logistics operators, manufacturers and many other segments. Each with its own compliance rules, scale of operation and support expectations.</p>
+        <p>The platform is a corporate MDM, contracted by companies to manage fleets of mobile devices.</p>
+        <p>The diversity of clients was extreme: large enterprises, tech companies, public agencies, school networks, banks, logistics operators, manufacturers and many other segments. Each with its own compliance rules, scale of operation and support expectations.</p>
         <p>The most visible symptom was low lead conversion. Investigation revealed a structural cause: the service ran in a linear sequence, while the client's expectation demanded simultaneous layers. Every hand-off carried loss of context, rework and the weakening of the bond built earlier.</p>
       </div>
       <div class="highlight" style="margin:0">
@@ -212,36 +214,37 @@
     <p class="case-eyebrow">Core insight</p>
     <h2 class="case-title" id="ins">Diluting the density of onboarding</h2>
     <div class="prose" style="margin-bottom:36px">
-      <p>In the old model, onboarding concentrated all the complexity: learning the product, migrating data, configuring policies, training the team and absorbing the rules of the niche. It was dense, traumatic and operated as the only possible entry point. The intervention was to redistribute that load across the whole journey, turning once-passive moments into moments of learning.</p>
+      <p>In the old model, onboarding concentrated all the complexity: learning the product, migrating data, configuring policies, training the team and absorbing the rules of the niche.</p>
+      <p>It was dense, traumatic and operated as the only possible entry point. The intervention was to redistribute that load across the whole journey, turning once-passive moments into moments of learning.</p>
     </div>
 
-    <div class="card load-diagram">
-      <div class="load-col">
-        <p class="load-col__label">Previous model</p>
-        <p class="load-col__head">“Everything happens at onboarding.”</p>
-        <div class="load-bars">
-          <div class="load-bar" style="left:0;top:56px;width:18%;height:18px;background:var(--bg-hover);color:var(--text-body)">Pre-sales</div>
-          <div class="load-bar" style="left:20%;top:56px;width:18%;height:18px;background:var(--bg-hover);color:var(--text-body)">POC</div>
-          <div class="load-bar" style="left:40%;top:14px;width:38%;height:104px;background:var(--accent-primary)">Onboarding<small>Learning + migration</small><small>+ config + training</small></div>
-          <div class="load-bar" style="right:0;top:56px;width:18%;height:18px;background:var(--bg-hover);color:var(--text-body)">Retention</div>
-        </div>
-        <p class="load-col__note">All cognitive and operational load concentrated in a single post-contract phase.</p>
+    <figure class="bpd" aria-label="Previous model / Redesigned model">
+      <div class="bpd__lane">
+        <p class="bpd__name">Previous model</p>
+        <ol class="bpd__flow bpd__flow--load">
+          <li><strong>Pre-sales</strong></li>
+          <li><strong>POC</strong></li>
+          <li class="bpd__heavy"><strong>Onboarding</strong><span>Learning + migration + config + training</span></li>
+          <li><strong>Retention</strong></li>
+        </ol>
+        <p class="bpd__note"><em>“Everything happens at onboarding.”</em> All cognitive and operational load concentrated in a single post-contract phase.</p>
       </div>
-      <div class="load-col load-col--new">
-        <p class="load-col__label">Redesigned model</p>
-        <p class="load-col__head">“The learning is the journey.”</p>
-        <div class="load-bars">
-          <div class="load-bar" style="left:0;top:34px;width:23%;height:70px;background:var(--accent-primary);opacity:.85">Pre-sales<small>+ learning</small></div>
-          <div class="load-bar" style="left:25%;top:34px;width:23%;height:70px;background:var(--accent-primary);opacity:.9">POC<small>+ real data</small></div>
-          <div class="load-bar" style="left:50%;top:34px;width:23%;height:70px;background:var(--accent-primary)">Onboarding<small>consulting</small></div>
-          <div class="load-bar" style="right:0;top:34px;width:23%;height:70px;background:var(--accent-primary);opacity:.85">Retention<small>+ expansion</small></div>
-        </div>
-        <p class="load-col__note">Load distributed across four proportional phases, with learning and data accumulating from the start.</p>
+      <div class="bpd__lane bpd__lane--after">
+        <p class="bpd__name">Redesigned model</p>
+        <ol class="bpd__flow">
+          <li class="bpd__on"><strong>Pre-sales</strong><span>+ learning</span></li>
+          <li class="bpd__on"><strong>POC</strong><span>+ real data</span></li>
+          <li class="bpd__on"><strong>Onboarding</strong><span>consulting</span></li>
+          <li class="bpd__on"><strong>Retention</strong><span>+ expansion</span></li>
+        </ol>
+        <p class="bpd__note"><em>“The learning is the journey.”</em> Load distributed across four proportional phases, with learning and data accumulating from the start.</p>
       </div>
-    </div>
+      <figcaption class="bp-caption">Illustrative diagram</figcaption>
+    </figure>
 
     <div class="prose" style="margin-top:32px">
-      <p>When the client starts entering their own data into the platform during the POC and learns to operate the system from the first contact, two things change in parallel. First, they understand the product's advantages applied to their own business, not in the abstract. Second, they accumulate a growing layer of configuration that would make switching to another vendor seem too much work. Switching cost stops being a sales argument and becomes lived experience.</p>
+      <p>When the client starts entering their own data into the platform during the POC and learns to operate the system from the first contact, two things change in parallel. First, they understand the product's advantages applied to their own business, not in the abstract.</p>
+      <p>Second, they accumulate a growing layer of configuration that would make switching to another vendor seem too much work. Switching cost stops being a sales argument and becomes lived experience.</p>
     </div>
   </section>
 
@@ -300,6 +303,7 @@
         <span class="bp__legend-item"><span class="bp__chip" style="background:transparent;border:1px dashed var(--line-soft)"></span>Out of phase</span>
       </div>
     </div>
+    <p class="bp-caption">Illustrative diagram</p>
 
     <div style="margin-top:44px">
       <div class="pillar">
@@ -335,7 +339,8 @@
     <div class="pillar--feature" style="margin-top:24px">
       <p class="card__label">Pillar 05</p>
       <h3 class="pillar__title" style="margin-top:6px">Knowledge base as infrastructure</h3>
-      <p class="pillar__text" style="max-width:760px">For the team overlap to work without overloading any of them, the client's autonomy had to grow. I led the expansion of the knowledge base on two fronts: written content (articles, FAQs and technical documentation organized by client niche) and video content (tutorials and webinars). The base stopped being a support repository and became a permanent layer of the journey, available in any phase.</p>
+      <p class="pillar__text">For the team overlap to work without overloading any of them, the client's autonomy had to grow. I led the expansion of the knowledge base on two fronts: written content (articles, FAQs and technical documentation organized by client niche) and video content (tutorials and webinars).</p>
+      <p class="pillar__text" style="max-width:760px">The base stopped being a support repository and became a permanent layer of the journey, available in any phase.</p>
     </div>
   </section>
 
@@ -349,7 +354,8 @@
         <p class="metric__label">reduction in the time it takes the client to extract real value from the platform.</p>
       </div>
       <div class="prose">
-        <p><strong>What Time-to-Value is.</strong> TTV is the interval between contract signature and the moment the client begins extracting concrete value from the product. In B2B SaaS, it's one of the most critical operational health metrics: long TTV means a frustrated client, early churn and difficulty expanding; short TTV means an engaged client, high retention and room for upsell.</p>
+        <p><strong>What Time-to-Value is.</strong> TTV is the interval between contract signature and the moment the client begins extracting concrete value from the product.</p>
+        <p>In B2B SaaS, it's one of the most critical operational health metrics: long TTV means a frustrated client, early churn and difficulty expanding; short TTV means an engaged client, high retention and room for upsell.</p>
         <p>In the old model, the clock only started after payment. In the redesigned model, it starts at pre-sales, when the client is already operating the product with their own data.</p>
       </div>
     </div>

@@ -64,7 +64,7 @@
 </script>
 </head>
 
-<body>
+<body class="case">
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
 <!-- ── NAV (esqueleto compartilhado) ── -->
@@ -90,6 +90,17 @@
 <main id="conteudo">
 
   <a class="case-fab" href="../index.html#cases">Portfólio</a>
+  <nav class="case-index" aria-label="Neste case">
+    <p class="case-index__title">Neste case</p>
+    <ol>
+      <li><a href="#prob" data-sec="prob">Problema</a></li>
+      <li><a href="#dec" data-sec="dec">Decisões</a></li>
+      <li><a href="#sec" data-sec="sec">Segurança</a></li>
+      <li><a href="#ai" data-sec="ai">Uso de IA</a></li>
+      <li><a href="#res" data-sec="res">Resultado</a></li>
+      <li><a href="#fim" data-sec="fim">A ideia</a></li>
+    </ol>
+  </nav>
   <header class="case-hero">
     <div class="case-hero__top">
       <span class="selo selo--autoral">Projeto autoral · Open Source</span>
@@ -115,6 +126,18 @@
       <p>Faltava falar com quem mora ao lado e se incomoda com o cheiro, com quem passa e fica curioso, com quem quer ajudar e não sabe por onde começar. Antes do projeto eu não sabia o que era uma colônia, e usei essa lacuna como persona principal.</p>
       <p>Por isso o Felines é primeiro uma plataforma educativa. Explica por que remover os gatos não funciona e o que a castração resolve. Só depois oferece uma ação: relatar um avistamento, registrar uma colônia ou passar a cuidar dela.</p>
     </div>
+    <figure class="bpd" aria-label="O caminho que o produto propõe">
+      <div class="bpd__lane bpd__lane--solo">
+        <p class="bpd__name">O caminho que o produto propõe</p>
+        <ol class="bpd__flow">
+          <li>Chega com um incômodo ou uma curiosidade</li>
+          <li>Entende por que remover os gatos não funciona</li>
+          <li>Relata um avistamento ou registra a colônia</li>
+          <li class="bpd__on">Passa a cuidar dela</li>
+        </ol>
+      </div>
+      <figcaption class="bp-caption">Diagrama ilustrativo</figcaption>
+    </figure>
   </section>
 
   <section class="case-section case-section--band reveal" aria-labelledby="dec">

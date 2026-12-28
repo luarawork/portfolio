@@ -34,7 +34,7 @@
 :root {
   --bg-base:#0a1826; --bg-card:#12253a; --bg-hover:#17304a;
   --accent-primary:#4FB3E8; --accent-bright:#7FC9F0; --accent-secondary:#5A9BC4;
-  --text-primary:#eaf3fa; --text-body:#9db3c2; --text-meta:#86a0b0;
+  --text-primary:#eaf3fa; --text-body:#bdcdd8; --text-meta:#a6bccb;
   --line-soft:rgba(79,179,232,.20); --line-hair:rgba(79,179,232,.08);
   --tint-accent:rgba(79,179,232,.07); --tint-strong:rgba(79,179,232,.14);
   --nav-bg:rgba(10,24,38,.86); --grid-rgb:79,179,232;
@@ -83,7 +83,7 @@
 </script>
 </head>
 
-<body>
+<body class="case">
 <a class="skip-link" href="#content">Skip to content</a>
 
 <nav class="nav" aria-label="Main navigation">
@@ -109,6 +109,19 @@
 
   <!-- ── HERO ── -->
   <a class="case-fab" href="../index.html#cases">Portfolio</a>
+  <nav class="case-index" aria-label="In this case">
+    <p class="case-index__title">In this case</p>
+    <ol>
+      <li><a href="#ctx" data-sec="ctx">Problem</a></li>
+      <li><a href="#tech" data-sec="tech">Technical challenge</a></li>
+      <li><a href="#sol" data-sec="sol">Model</a></li>
+      <li><a href="#ui" data-sec="ui">Interface</a></li>
+      <li><a href="#build" data-sec="build">Build</a></li>
+      <li><a href="#dec" data-sec="dec">Decisions</a></li>
+      <li><a href="#res" data-sec="res">Result</a></li>
+      <li><a href="#fim" data-sec="fim">Learning</a></li>
+    </ol>
+  </nav>
   <header class="case-hero">
     <div class="case-hero__top">
       <span class="selo selo--autoral">Original project · Open Source</span>
@@ -218,6 +231,7 @@
           </g>
         </g>
       </svg>
+      <p class="bp-caption">Illustrative diagram</p>
     </div>
   </section>
 
@@ -290,7 +304,8 @@
         <img src="../../assets/chuvarada/card-bairro.png" alt="A neighborhood card in Chuvarada: area name, Attention level, score 3.2, a timeline of coming hours and days with colored dots, and a list of risk factors (rain, soil moisture, terrain, water proximity) each with its weight and bar." loading="lazy" width="370" height="843"/>
       </figure>
       <div>
-        <p class="prose" style="margin-bottom:20px">The neighborhood card is where design and model meet. Instead of hiding the calculation, it <strong style="color:var(--text-primary)">exposes each risk factor with the weight it carried in the score</strong> — soil moisture, terrain, water proximity, rain — and translates the raw data into interpretable language ("58% below the historical average for August"). Showing the reasoning, instead of handing over only the verdict, is what builds trust in whoever decides to evacuate.</p>
+        <p class="prose">The neighborhood card is where design and model meet. Instead of hiding the calculation, it <strong style="color:var(--text-primary)">exposes each risk factor with the weight it carried in the score</strong> — soil moisture, terrain, water proximity, rain — and translates the raw data into interpretable language ("58% below the historical average for August").</p>
+        <p class="prose" style="margin-bottom:20px">Showing the reasoning, instead of handing over only the verdict, is what builds trust in whoever decides to evacuate.</p>
         <div class="grid-2">
           <div class="card"><h3 class="card__title" style="font-size:15px">Score + five levels</h3><p class="card__text">Number (1–10) and color together: legible for those who read by color and those who compare by value.</p></div>
           <div class="card"><h3 class="card__title" style="font-size:15px">Timeline with uncertainty</h3><p class="card__text">Coming hours and days — and the interface warns that the forecast loses precision over time.</p></div>
@@ -353,6 +368,7 @@
         <line x1="659" y1="246" x2="659" y2="224" stroke="var(--accent-secondary)" stroke-width="2" marker-end="url(#arrArch)"/>
         <line x1="659" y1="162" x2="659" y2="140" stroke="var(--accent-secondary)" stroke-width="2" marker-end="url(#arrArch)"/>
       </svg>
+      <p class="bp-caption">Illustrative diagram</p>
     </div>
 
     <div class="grid-2" style="margin-top:8px">

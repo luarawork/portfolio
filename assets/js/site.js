@@ -128,13 +128,14 @@
    * dando ao usuário (e a leitores de tela) uma referência de onde está na
    * página. Cada link aponta para uma seção via [data-sec="<id-da-seção>"].
    *
-   * Sem efeito em páginas sem links [data-sec] (ex.: páginas de case), ou
+   * Nas páginas de case vale para o índice lateral, identificando a seção pelo
+   * aria-labelledby. Sem efeito em páginas sem links [data-sec], ou
    * onde IntersectionObserver não existe — degrada silenciosamente.
    *
    * @returns {void}
    */
   const setupScrollSpy = () => {
-    const navLinks = Array.from(document.querySelectorAll('.nav__link[data-sec]'));
+    const navLinks = Array.from(document.querySelectorAll('.nav__link[data-sec], .case-index a[data-sec]'));
     if (navLinks.length === 0 || !env.supportsIO) return;
 
     // Índice id-da-seção → link, para lookup O(1) ao observar.
@@ -147,7 +148,7 @@
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           navLinks.forEach((link) => link.removeAttribute('aria-current'));
-          linkBySection.get(entry.target.id)?.setAttribute('aria-current', 'true');
+          linkBySection.get(entry.target.id || entry.target.getAttribute('aria-labelledby'))?.setAttribute('aria-current', 'true');
         });
       },
       // Faixa de ativação no terço superior da viewport — a seção "vira ativa"
@@ -155,7 +156,7 @@
       { threshold: 0.001, rootMargin: '-20% 0px -55% 0px' }
     );
 
-    document.querySelectorAll('main section[id]').forEach((section) => {
+    document.querySelectorAll('main section[id], main section[aria-labelledby]').forEach((section) => {
       observer.observe(section);
     });
   };

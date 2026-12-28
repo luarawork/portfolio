@@ -34,7 +34,7 @@
 :root {
   --bg-base:#0a1826; --bg-card:#12253a; --bg-hover:#17304a;
   --accent-primary:#4FB3E8; --accent-bright:#7FC9F0; --accent-secondary:#5A9BC4;
-  --text-primary:#eaf3fa; --text-body:#9db3c2; --text-meta:#86a0b0;
+  --text-primary:#eaf3fa; --text-body:#bdcdd8; --text-meta:#a6bccb;
   --line-soft:rgba(79,179,232,.20); --line-hair:rgba(79,179,232,.08);
   --tint-accent:rgba(79,179,232,.07); --tint-strong:rgba(79,179,232,.14);
   --nav-bg:rgba(10,24,38,.86); --grid-rgb:79,179,232;
@@ -83,7 +83,7 @@
 </script>
 </head>
 
-<body>
+<body class="case">
 <a class="skip-link" href="#content">Saltar al contenido</a>
 
 <nav class="nav" aria-label="Navegación principal">
@@ -109,6 +109,19 @@
 
   <!-- ── HERO ── -->
   <a class="case-fab" href="../index.html#cases">Portafolio</a>
+  <nav class="case-index" aria-label="En este caso">
+    <p class="case-index__title">En este caso</p>
+    <ol>
+      <li><a href="#ctx" data-sec="ctx">Problema</a></li>
+      <li><a href="#tech" data-sec="tech">Desafío técnico</a></li>
+      <li><a href="#sol" data-sec="sol">Modelo</a></li>
+      <li><a href="#ui" data-sec="ui">Interfaz</a></li>
+      <li><a href="#build" data-sec="build">Construcción</a></li>
+      <li><a href="#dec" data-sec="dec">Decisiones</a></li>
+      <li><a href="#res" data-sec="res">Resultado</a></li>
+      <li><a href="#fim" data-sec="fim">Aprendizaje</a></li>
+    </ol>
+  </nav>
   <header class="case-hero">
     <div class="case-hero__top">
       <span class="selo selo--autoral">Proyecto propio · Open Source</span>
@@ -218,6 +231,7 @@
           </g>
         </g>
       </svg>
+      <p class="bp-caption">Diagrama ilustrativo</p>
     </div>
   </section>
 
@@ -290,7 +304,8 @@
         <img src="../../assets/chuvarada/card-bairro.png" alt="Tarjeta de un barrio en Chuvarada: nombre del área, nivel Atención, puntuación 3.2, línea de tiempo de próximas horas y días con puntos de colores, y lista de factores de riesgo (lluvia, humedad del suelo, terreno, proximidad hídrica) cada uno con su peso y barra." loading="lazy" width="370" height="843"/>
       </figure>
       <div>
-        <p class="prose" style="margin-bottom:20px">La tarjeta del barrio es donde el diseño y el modelo se encuentran. En vez de esconder el cálculo, <strong style="color:var(--text-primary)">expone cada factor de riesgo con el peso que tuvo en la puntuación</strong> — humedad del suelo, terreno, proximidad hídrica, lluvia — y traduce el dato bruto a un lenguaje interpretable ("58% por debajo del promedio histórico para agosto"). Mostrar el razonamiento, en vez de entregar solo el veredicto, es lo que genera confianza en quien decide evacuar.</p>
+        <p class="prose">La tarjeta del barrio es donde el diseño y el modelo se encuentran. En vez de esconder el cálculo, <strong style="color:var(--text-primary)">expone cada factor de riesgo con el peso que tuvo en la puntuación</strong> — humedad del suelo, terreno, proximidad hídrica, lluvia — y traduce el dato bruto a un lenguaje interpretable ("58% por debajo del promedio histórico para agosto").</p>
+        <p class="prose" style="margin-bottom:20px">Mostrar el razonamiento, en vez de entregar solo el veredicto, es lo que genera confianza en quien decide evacuar.</p>
         <div class="grid-2">
           <div class="card"><h3 class="card__title" style="font-size:15px">Puntuación + cinco niveles</h3><p class="card__text">Número (1–10) y color juntos: legible para quien lee por color y para quien compara por valor.</p></div>
           <div class="card"><h3 class="card__title" style="font-size:15px">Línea de tiempo con incertidumbre</h3><p class="card__text">Próximas horas y días — y la interfaz avisa que el pronóstico pierde precisión con el tiempo.</p></div>
@@ -353,6 +368,7 @@
         <line x1="659" y1="246" x2="659" y2="224" stroke="var(--accent-secondary)" stroke-width="2" marker-end="url(#arrArch)"/>
         <line x1="659" y1="162" x2="659" y2="140" stroke="var(--accent-secondary)" stroke-width="2" marker-end="url(#arrArch)"/>
       </svg>
+      <p class="bp-caption">Diagrama ilustrativo</p>
     </div>
 
     <div class="grid-2" style="margin-top:8px">

@@ -34,7 +34,7 @@
 :root {
   --bg-base:#081c1a; --bg-card:#0f2926; --bg-hover:#143430;
   --accent-primary:#4db8a8; --accent-bright:#6dd0c0; --accent-secondary:#4db8a8;
-  --text-primary:#e8f0ee; --text-body:#a3b8b3; --text-meta:#8aa39d;
+  --text-primary:#e8f0ee; --text-body:#c0d1cd; --text-meta:#a6bcb7;
   --line-soft:rgba(77,184,168,.20); --line-hair:rgba(77,184,168,.09);
   --tint-accent:rgba(77,184,168,.07); --tint-strong:rgba(77,184,168,.13);
   --nav-bg:rgba(8,28,26,.86); --grid-rgb:77,184,168;
@@ -58,7 +58,7 @@
 </script>
 </head>
 
-<body>
+<body class="case">
 <a class="skip-link" href="#conteudo">Skip to content</a>
 
 <nav class="nav" aria-label="Main navigation">
@@ -83,6 +83,17 @@
 <main id="conteudo">
 
   <a class="case-fab" href="../index.html#cases">Portfolio</a>
+  <nav class="case-index" aria-label="In this case">
+    <p class="case-index__title">In this case</p>
+    <ol>
+      <li><a href="#ctx" data-sec="ctx">Context</a></li>
+      <li><a href="#find" data-sec="find">Findings</a></li>
+      <li><a href="#do" data-sec="do">What I did</a></li>
+      <li><a href="#prio" data-sec="prio">Priorities</a></li>
+      <li><a href="#chg" data-sec="chg">What changed</a></li>
+      <li><a href="#learn" data-sec="learn">Learning</a></li>
+    </ol>
+  </nav>
   <header class="case-hero">
     <div class="case-hero__top">
       <span class="selo selo--real">Real client</span>
@@ -167,6 +178,27 @@
   <section class="case-section reveal" aria-labelledby="chg">
     <h2 class="case-title" id="chg">What changed</h2>
     <div class="prose"><p>Satisfaction on the internal NPS rose 20%. We also saw more portal use and fewer reassignments, reopenings and misclassified tickets.</p></div>
+    <figure class="bpd" aria-label="A ticket before and after">
+      <div class="bpd__lane">
+        <p class="bpd__name">Before</p>
+        <ol class="bpd__flow">
+          <li>The user describes the problem in their own words</li>
+          <li>They have to guess the right template</li>
+          <li>The ticket moves from one group to another</li>
+          <li>It gets delayed and is sometimes reopened</li>
+        </ol>
+      </div>
+      <div class="bpd__lane bpd__lane--after">
+        <p class="bpd__name">After</p>
+        <ol class="bpd__flow">
+          <li class="bpd__on">The user describes the problem in their own words</li>
+          <li class="bpd__on">The words lead to the right template, without fields that did not help</li>
+          <li class="bpd__on">Fewer reassignments and misclassified tickets</li>
+          <li class="bpd__on">Fewer reopenings and more portal use</li>
+        </ol>
+      </div>
+      <figcaption class="bp-caption">Illustrative diagram</figcaption>
+    </figure>
   </section>
 
   <section class="case-section case-section--band reveal" aria-labelledby="learn">
