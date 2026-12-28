@@ -44,6 +44,12 @@ Contraste validado em WCAG 2.1 AA (texto ≥ 4.5:1, UI ≥ 3:1).
 | `--tint-strong`       | `rgba(168,196,212,.12)`       | Fundo translúcido para selos ativos    |
 | `--nav-bg`            | `rgba(13,26,46,.82)`          | Fundo do nav (com `backdrop-filter`)   |
 
+**Home** — `body.home` (em `landing.css`) clareia `--text-body` (`#a9c1d3`),
+`--text-meta` (`#9db4c6`), `--accent-secondary` (`#74a9c2`) e reforça as linhas.
+
+**Linguagem visual: blueprint** — linhas finas, raias tracejadas, grade de
+desenho, marcas de registro nos cantos e rotas em ângulo reto.
+
 **Cor-assinatura por case** — cada página em `cases/` sobrescreve apenas os
 tokens de cor num `<style>` inline no `<head>`, mantendo o mesmo esqueleto
 (`case.css`/`base.css`). Cores atuais:
@@ -68,10 +74,9 @@ Fontes carregadas via Google Fonts no `<head>` de cada página:
 | `--serif` | `Playfair Display`, Georgia, serif                     | Títulos (`h1`, `h2`, `.section__title`, `.case-title`) |
 | `--sans`  | `DM Sans`, system-ui, sans-serif                       | Corpo de texto (peso padrão 300)       |
 | `--mono`  | `DM Mono`, ui-monospace, monospace                     | Eyebrows, tags, nav, labels, botões (uppercase, letter-spacing) |
-| —         | `DM Serif Display` (itálico)                           | Wordmark dos cards de case (`.case-card__wordmark`) |
 
 Escalas notáveis (usando `clamp()` para responsividade fluida):
-- `.hero__title`: `clamp(48px, 8vw, 84px)`, peso 600
+- `.hero__title`: `clamp(44px, 6.4vw, 76px)`, peso 600
 - `.section__title`: `clamp(26px, 3.6vw, 36px)`, peso 600
 - `.hero__lead` / `.case-hero__lead`: itálico, `clamp(19–20px, 2.5vw, 26–27px)`
 - Corpo (`.prose p`, `.about__body p`): 16–16.5px, `line-height: 1.7–1.8`
@@ -93,15 +98,20 @@ compartilhado) e especializados em [assets/css/landing.css](assets/css/landing.c
   `.selo--conceito` (projeto conceitual). Sempre separado das tags.
 - **Tags** (`.tag`) — disciplinas/skills tratadas, mono, borda sutil.
 - **Botões/CTAs** (`.btn`, `.btn--fill`) — mínimo 44×44px de alvo de toque.
-- **Case card** (`.case-card`) — usado na grid de cases da home; capa 16:10
-  com cor-assinatura (`--sig`) via `color-mix()`, wordmark tipográfico,
-  selo, título, descrição, métrica opcional, tags, CTA "Ver case →".
-- **Skill card** (`.skill-card`) — grid de competências; variante
-  `.skill-card--accent` com borda superior de destaque.
+- **Case card** (`.case-card`) — um case por linha, com o lado do desenho
+  alternado; no celular o desenho vem acima. A capa (`.case-card__cover`) é um
+  SVG inline na cor `--sig`, com texto alternativo traduzido e a legenda
+  `.case-card__note`.
+- **Resultados** (`.results`) — três números clicáveis abaixo do topo.
+- **Desenhos em linha** (`.draw` + `.bp-draw`) — cada traço usa
+  `pathLength="1"` e as classes `.d1`–`.d5` definem a ordem; `site.js` marca
+  `.is-drawn` quando o desenho entra na tela.
 - **Principle box** (`.principle-box`) — box de citação/princípio de trabalho
   na seção Sobre.
-- **Componentes de case** (`case.css`): `.case-hero`, `.case-meta` (grid de
-  4 colunas: Papel/Time/Métodos/Resultado), `.pull` (pull-quote), `.highlight`,
+- **Componentes de case** (`case.css`): `.case-hero`, `.case-summary`
+  (Problema/Meu papel/Duração/Escala/Resultado; linha sem dado fica de fora),
+  `.case-index` (índice lateral fixo a partir de 1024px, com `body.case`),
+  `.bpd` (diagrama em raias: antes e depois ou fluxo, legenda `.bp-caption`), `.pull` (pull-quote), `.highlight`,
   `.card`, `.pillar` (item numerado), `.metric`, `.steps` (fluxo numerado),
   `.case-table`, `.img-slot` (placeholder de imagem 16:10), `.case-closing`
   (encerramento com citação), `.case-next` (navegação entre cases).
@@ -166,12 +176,12 @@ entre idiomas.
 2. No `<head>`, sobrescreva **apenas os tokens de cor** num `<style>` inline
    (`--bg-base`, `--bg-card`, `--accent-primary`, etc.) para a nova
    cor-assinatura — não toque em layout ou tipografia.
-3. Mantenha a estrutura: `.case-fab` → `.case-hero` (`__top`, `__title`,
-   `__lead`, `__tags`) → `.case-meta` (4 colunas) → seções (`.case-section`)
+3. Use `<body class="case">`, inclua o `.case-index` e mantenha a estrutura: `.case-fab` → `.case-hero` (`__top`, `__title`,
+   `__lead`, `__tags`) → `.case-summary` → seções (`.case-section`)
    compostas por `.prose`, `.pull`, `.highlight`, `.pillar`, `.metric`,
    `.steps`, `.case-table`, `.img-slot` conforme o conteúdo → `.case-closing`
    → `.case-next`.
-4. Adicione o card na grid de cases da home (`.case-card`, com `style="--sig:#hex"`)
+4. Adicione o card e a capa em SVG na lista de cases da home (`.case-card`, com `style="--sig:#hex"`)
    nas 3 versões de idioma.
 5. Replique o arquivo em `en/cases/` e `es/cases/` com o texto traduzido.
 6. Atualize `sitemap.xml` com as 3 URLs e os `hreflang` recíprocos.
@@ -191,10 +201,9 @@ Herde `base.css`, inclua nav e footer padrão, e crie a versão espelhada em
 - **E-mail de contato**: não editar no HTML — é montado em runtime por
   `assembleEmail()` em [assets/js/site.js](assets/js/site.js) (anti-spam leve).
   Altere o `user`/`domain` ali para trocar o endereço.
-- **Imagens**: hoje as capas dos cases (`.case-card__cover`) são puramente
-  tipográficas (sem `<img>`), prontas para receber uma thumbnail — para
-  adicionar uma, insira `<img>` dentro do elemento com `.case-card__cover`
-  (ou `.img-slot` dentro de um case) preenchendo via `object-fit: cover`.
+- **Imagens**: as capas dos cases são SVG inline (sem `<img>`). Dentro de um
+  case, capturas reais usam `.case-figure`. Diagramas usam só informações que
+  já estão no texto e levam a legenda "Diagrama ilustrativo".
 - **Retrato/imagens pessoais**: nenhuma página em produção usa `<img>` hoje
   (a home não tem foto de perfil). Fontes originais e rascunhos não usados
   em produção ficam em `uploads/` (não referenciadas pelo HTML final).
