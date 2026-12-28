@@ -13,7 +13,7 @@
  *   3. setupRevealOnScroll() — anima a entrada das seções ao rolar
  *   4. setupScrollSpy()      — destaca no nav a seção visível
  *   5. setupScrollProgress() — barra fina de progresso de leitura no topo
- *   6. setupSpotlight()      — luz que acompanha o cursor nos cards de case
+ *   6. setupLineDrawings()   — traça os desenhos em linha ao entrarem na tela
  *
  * Princípios:
  *   • Nenhum dado é gravado em localStorage/sessionStorage.
@@ -187,22 +187,27 @@
     update();
   };
 
-  // --- 6. Spotlight nos cards -----------------------------------------------
+  // --- 6. Desenhos em linha --------------------------------------------------
 
   /**
-   * Atualiza --mx/--my com a posição do cursor dentro do card, para o
-   * gradiente do ::after seguir o mouse. Só em dispositivos com mouse.
+   * Marca cada desenho (.bp-draw) quando ele entra na tela, para o CSS traçar
+   * as linhas uma única vez. Sem observer, marca tudo de imediato.
    * @returns {void}
    */
-  const setupSpotlight = () => {
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    document.querySelectorAll('.case-card').forEach((card) => {
-      card.addEventListener('pointermove', (event) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
-        card.style.setProperty('--my', `${event.clientY - rect.top}px`);
-      }, { passive: true });
-    });
+  const setupLineDrawings = () => {
+    const drawings = document.querySelectorAll('.bp-draw');
+    if (!env.supportsIO) {
+      drawings.forEach((el) => el.classList.add('is-drawn'));
+      return;
+    }
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-drawn');
+        obs.unobserve(entry.target);
+      });
+    }, { threshold: 0.35 });
+    drawings.forEach((el) => observer.observe(el));
   };
 
   // --- Inicialização --------------------------------------------------------
@@ -218,7 +223,7 @@
     setupRevealOnScroll();
     setupScrollSpy();
     setupScrollProgress();
-    setupSpotlight();
+    setupLineDrawings();
   };
 
   init();

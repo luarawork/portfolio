@@ -1,75 +1,144 @@
 /* ============================================================================
    Luara Oliveira — Portfólio
-   landing.css · Componentes exclusivos da home (hero, sobre, cases,
-   competências, contato). Herda tokens e esqueleto de base.css.
+   landing.css · Componentes exclusivos da home. Herda tokens e esqueleto de
+   base.css.
+
+   Linguagem visual: blueprint (service blueprint) — linhas finas, raias
+   tracejadas, grade de desenho, marcas de registro nos cantos e rotas em
+   ângulo reto.
+
+   Movimento: curto, só na entrada em tela ou no hover. Sem parallax, sem
+   animação em loop, e tudo desligado com prefers-reduced-motion.
    ========================================================================== */
+
+/* ---- Tokens da home -------------------------------------------------------- */
+.home {
+  --text-body: #a9c1d3;        /* texto secundário mais claro */
+  --text-meta: #9db4c6;
+  --accent-secondary: #74a9c2; /* AA também sobre os cartões */
+  --line-soft: rgba(168,196,212,.20);
+  --line-hair: rgba(168,196,212,.11);
+}
+@media (min-width: 641px) {
+  .home { --maxw: 1080px; --pad-x: 32px; }
+}
+
+/* Seções separadas como as linhas de um blueprint */
+.home .section { border-top: 1px dashed var(--line-soft); }
 
 /* ---- Hero ------------------------------------------------------------------ */
 .hero {
-  padding-top: 138px;
-  padding-bottom: var(--sec-pad);
-  border-top: none;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 32px;
   align-items: center;
+  padding-top: 128px;
+  padding-bottom: 56px;
 }
 .hero__text { min-width: 0; }
-
-.hero__eyebrow {
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  color: var(--accent-secondary);
-  margin-bottom: 26px;
-}
+.hero__heading { display: flex; flex-direction: column; gap: 14px; margin-bottom: 26px; font-weight: inherit; }
 .hero__title {
+  display: block;
   font-family: var(--serif);
   font-weight: 600;
-  font-size: clamp(48px, 8vw, 84px);
+  font-size: clamp(44px, 6.4vw, 76px);
   line-height: 1.02;
   letter-spacing: -.025em;
   color: var(--text-primary);
-  margin-bottom: 30px;
 }
-.hero__lead {
+.hero__role {
+  display: block;
   font-family: var(--serif);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(20px, 2.5vw, 27px);
-  line-height: 1.45;
+  font-size: clamp(23px, 2.8vw, 31px);
+  line-height: 1.2;
+  letter-spacing: -.01em;
   color: var(--accent-primary);
-  max-width: 36ch;
-  margin-bottom: 22px;
-  text-wrap: balance;
 }
-.hero__disciplines {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 0;
+.hero__lead {
+  font-weight: 300;
+  font-size: clamp(16.5px, 1.6vw, 18px);
+  line-height: 1.7;
+  color: var(--text-body);
+  max-width: 48ch;
+  margin-bottom: 30px;
+}
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Desenho: anotações de pesquisa → wireframe → código */
+.hero__art { min-width: 0; }
+.hero__art svg { width: 100%; height: auto; overflow: visible; }
+.hero__art--compact { display: none; }
+
+/* ---- Traço dos desenhos (hero e capas) ------------------------------------- */
+.draw { fill: none; stroke-width: 1.25; }
+.draw .ink    { stroke: var(--accent-primary); }
+.draw .strong { stroke: var(--text-primary); }
+.draw .faint  { stroke: var(--accent-secondary); opacity: .6; }
+.draw .paper  { fill: var(--bg-card); stroke: none; }
+.draw text {
+  fill: var(--text-meta);
+  stroke: none;
   font-family: var(--mono);
   font-size: 12px;
-  letter-spacing: .08em;
-  color: var(--text-body);
+  letter-spacing: .06em;
 }
-.hero__disciplines span { display: inline-flex; align-items: center; white-space: nowrap; }
-.hero__disciplines span:not(:last-child)::after {
-  content: '/';
-  margin: 0 9px;
-  color: var(--accent-secondary);
-  opacity: .6;
+
+/* ---- Três resultados ------------------------------------------------------- */
+.results { margin-bottom: 24px; }
+.results__list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
 }
+.results__list li { min-width: 0; }
+.results__list li + li { border-left: 1px dashed var(--line-soft); }
+.results__link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  padding: 24px 24px 22px;
+  text-decoration: none;
+  transition: background .16s;
+}
+/* cota: traço na cor do case que cresce no hover */
+.results__link::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 24px;
+  width: 32px;
+  height: 2px;
+  background: var(--sig);
+  transition: width .2s ease;
+}
+.results__link:hover { background: color-mix(in srgb, var(--sig) 8%, transparent); }
+.results__link:hover::before { width: calc(100% - 48px); }
+.results__value {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(34px, 4.4vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  color: var(--sig);
+}
+.results__label { font-size: 16px; line-height: 1.45; color: var(--text-primary); }
+.results__case { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; color: var(--text-meta); margin-top: auto; padding-top: 6px; }
+.results__case::after { content: ' →'; }
 
 /* ---- Sobre + box "Princípio de trabalho" ----------------------------------- */
 .about__grid {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
-  gap: 36px;
+  gap: 48px;
   align-items: center;
 }
-.about__body { margin-top: 0; }
-.about__body p { font-size: 16.5px; color: var(--text-body); line-height: 1.75; max-width: 56ch; }
+.about__body p { font-size: 16.5px; color: var(--text-body); line-height: 1.75; max-width: 60ch; }
 .about__body p + p { margin-top: 16px; }
 
 .principle-box {
@@ -78,6 +147,7 @@
   border-top: 2px solid var(--accent-secondary);
   border-radius: var(--radius);
   padding: 26px 28px;
+  min-width: 0;
 }
 .principle-box__label {
   font-family: var(--mono);
@@ -95,89 +165,113 @@
   color: var(--text-primary);
 }
 
-/* ---- Cases ----------------------------------------------------------------- */
-.cases__grid {
-  margin-top: 32px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
+/* ---- Cases: um por linha, lado do desenho alternado ------------------------ */
+.cases__grid { margin-top: 32px; display: flex; flex-direction: column; gap: 28px; }
 .case-card {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   background: var(--bg-card);
   border: 1px solid var(--line-soft);
   border-radius: var(--radius);
   text-decoration: none;
-  overflow: hidden;
-  transition: border-color .18s, background .18s, transform .18s;
+  transition: border-color .18s;
 }
-.case-card:hover { border-color: var(--sig, var(--accent-secondary)); background: var(--bg-hover); transform: translateY(-3px); }
+.case-card:hover, .case-card:focus-visible { border-color: var(--sig); }
 
-/* Slot de capa 16:10 — hoje tipográfico, pronto para receber thumbnail.
-   Cada case projeta sua cor-assinatura (--sig) como prévia de identidade,
-   mantendo o enquadramento uniforme do portfólio. */
+/* Capa: grade de desenho na cor do case + marcas de registro nos cantos */
 .case-card__cover {
   position: relative;
-  aspect-ratio: 16 / 10;
-  background:
-    repeating-linear-gradient(135deg,
-      transparent 0 11px,
-      color-mix(in srgb, var(--sig) 7%, transparent) 11px 12px),
-    color-mix(in srgb, var(--sig) 13%, var(--bg-base));
-  border-bottom: 1px solid var(--line-soft);
-  overflow: hidden;
+  min-height: 340px;
   display: flex;
   align-items: flex-end;
+  overflow: hidden;
+  border-right: 1px solid var(--line-soft);
+  background:
+    linear-gradient(color-mix(in srgb, var(--sig) 9%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, color-mix(in srgb, var(--sig) 9%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+    color-mix(in srgb, var(--sig) 7%, var(--bg-base));
 }
-.case-card__cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.case-card__cover::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  pointer-events: none;
+  --tick: color-mix(in srgb, var(--sig) 75%, transparent);
+  background:
+    linear-gradient(var(--tick), var(--tick)) left top / 14px 1px,
+    linear-gradient(var(--tick), var(--tick)) left top / 1px 14px,
+    linear-gradient(var(--tick), var(--tick)) right top / 14px 1px,
+    linear-gradient(var(--tick), var(--tick)) right top / 1px 14px,
+    linear-gradient(var(--tick), var(--tick)) left bottom / 14px 1px,
+    linear-gradient(var(--tick), var(--tick)) left bottom / 1px 14px,
+    linear-gradient(var(--tick), var(--tick)) right bottom / 14px 1px,
+    linear-gradient(var(--tick), var(--tick)) right bottom / 1px 14px;
+  background-repeat: no-repeat;
+}
+.case-card:nth-child(even) .case-card__cover { order: 2; border-right: none; border-left: 1px solid var(--line-soft); }
+
+/* Capa tipográfica (cases que ainda não têm desenho) */
 .case-card__wordmark {
   font-family: 'DM Serif Display', Georgia, serif;
   font-weight: 400;
   font-style: italic;
-  font-size: clamp(34px, 6vw, 50px);
+  font-size: clamp(34px, 5vw, 52px);
   line-height: .98;
   letter-spacing: -.01em;
-  color: color-mix(in srgb, var(--sig) 62%, transparent);
-  padding: 0 24px 18px;
+  color: color-mix(in srgb, var(--sig) 70%, transparent);
+  padding: 0 32px 30px;
   text-wrap: balance;
 }
 .case-card__track {
   position: absolute;
-  top: 16px;
-  left: 20px;
+  top: 26px;
+  left: 32px;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: .14em;
   text-transform: uppercase;
   color: color-mix(in srgb, var(--sig) 75%, var(--text-meta));
 }
 
-.case-card__body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+/* Capa desenhada */
+.case-card__art {
+  position: absolute;
+  inset: 52px 20px 20px;
+  width: calc(100% - 40px);
+  height: calc(100% - 72px);
+}
+.case-card__art.draw .paper { fill: color-mix(in srgb, var(--sig) 10%, var(--bg-base)); }
+.case-card__art.draw .ink    { stroke: color-mix(in srgb, var(--sig) 55%, transparent); }
+.case-card__art.draw .strong { stroke: var(--sig); stroke-width: 2.25; transition: stroke-width .2s ease; }
+.case-card__art.draw .dot    { fill: var(--sig); stroke: none; }
+.case-card__art.draw text    { fill: color-mix(in srgb, var(--sig) 45%, var(--text-primary)); font-size: 13px; }
+.case-card:hover .case-card__art.draw .strong { stroke-width: 3.5; }
+
+.case-card__body { padding: 32px 36px; display: flex; flex-direction: column; justify-content: center; gap: 14px; min-width: 0; }
 .case-card__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .case-card__title {
   font-family: var(--serif);
   font-weight: 600;
-  font-size: 23px;
+  font-size: clamp(23px, 2.4vw, 28px);
   line-height: 1.2;
   letter-spacing: -.01em;
   color: var(--text-primary);
 }
-.case-card__desc { font-size: 15px; color: var(--text-body); line-height: 1.6; }
+.case-card__desc { font-size: 15.5px; color: var(--text-body); line-height: 1.65; }
 .case-card__metric {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   font-family: var(--mono);
-  font-size: 11.5px;
-  letter-spacing: .05em;
+  font-size: 12px;
+  letter-spacing: .04em;
   color: var(--accent-bright);
 }
 .case-card__metric::before { content: '↗'; color: var(--sig); }
-.case-card__foot { margin-top: auto; display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+.case-card__foot { display: flex; margin-top: 4px; }
 .case-card__cta {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 11.5px;
   letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--accent-primary);
@@ -185,156 +279,10 @@
   align-items: center;
   gap: 7px;
 }
-.case-card:hover .case-card__cta { color: var(--accent-bright); }
 .case-card__cta::after { content: '→'; transition: transform .18s; }
+.case-card:hover .case-card__cta { color: var(--accent-bright); }
 .case-card:hover .case-card__cta::after { transform: translateX(4px); }
-
-/* tags menores dentro do card */
 .case-card .tags .tag { font-size: 10.5px; padding: 5px 9px; }
-
-/* ---- Competências ---------------------------------------------------------- */
-.skills__grid {
-  margin-top: 32px;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-}
-.skill-card {
-  background: var(--bg-card);
-  border: 1px solid var(--line-soft);
-  border-radius: var(--radius);
-  padding: 24px 26px;
-}
-.skill-card--accent { border-top: 2px solid var(--accent-secondary); }
-.skill-card__index {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: .1em;
-  color: var(--accent-secondary);
-  margin-bottom: 12px;
-}
-.skill-card__title {
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: 19px;
-  line-height: 1.25;
-  color: var(--text-primary);
-  margin-bottom: 16px;
-}
-.skill-card__list { display: flex; flex-wrap: wrap; gap: 8px; }
-/* Tags de competência acendem ao passar o mouse */
-.skill-card__list .tag {
-  transition: color .16s, border-color .16s, background .16s;
-  cursor: default;
-}
-.skill-card__list .tag:hover {
-  color: var(--accent-bright);
-  border-color: var(--accent-secondary);
-  background: var(--tint-accent);
-}
-
-/* ---- Contato --------------------------------------------------------------- */
-.contact__lead {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: clamp(22px, 3vw, 30px);
-  line-height: 1.4;
-  color: var(--text-primary);
-  max-width: 42ch;
-  margin: 6px 0 30px;
-  text-wrap: balance;
-}
-.contact__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
-
-/* ---- Reveal (entrada como enriquecimento — nunca esconde o conteúdo) -------
-   A animação interpola APENAS transform (não opacity). Assim, mesmo num motor
-   de animação que não avança (movimento reduzido / pipelines de captura/PDF),
-   o pior caso é um deslocamento de 16px — o texto continua 100% legível.
-   Em navegadores reais, vira um leve deslize de baixo para cima. */
-@media (prefers-reduced-motion: no-preference) {
-  .js .reveal.is-visible { animation: revealUp .6s cubic-bezier(.22,.61,.36,1); }
-}
-@keyframes revealUp {
-  from { transform: translateY(16px); }
-  to   { transform: none; }
-}
-
-/* ---- Responsivo ------------------------------------------------------------ */
-@media (max-width: 900px) {
-  .skills__grid { grid-template-columns: 1fr 1fr; }
-}
-@media (max-width: 760px) {
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    padding-top: 116px;
-  }
-  .about__grid { grid-template-columns: 1fr; gap: 24px; }
-
-  /* Cards de case e competência: adiciona margem lateral própria no mobile
-     para garantir respiro visual mesmo que o .wrap já tenha padding. */
-  .cases__grid { grid-template-columns: 1fr; gap: 16px; }
-  .case-card { min-width: 0; }
-
-  .skills__grid { grid-template-columns: 1fr; gap: 12px; }
-  .skill-card { min-width: 0; }
-
-  /* Disciplines: permitir quebra de linha sem transbordar */
-  .hero__disciplines { gap: 8px 0; }
-  .hero__disciplines span { white-space: normal; }
-
-  /* Texto do hero: garantir que não estoure o container */
-  .hero__text { min-width: 0; max-width: 100%; overflow-wrap: break-word; }
-  .hero__lead { max-width: 100%; }
-
-  /* Principle box: sem overflow */
-  .principle-box { min-width: 0; }
-}
-
-/* ============================================================================
-   Hero, processo de trabalho e reconhecimentos (nov/2026)
-   Movimento: um momento de entrada no hero e o traço do processo desenhado
-   quando a seção aparece. Só transform/cor, nunca escondendo conteúdo.
-   ========================================================================== */
-
-/* ---- Hero ------------------------------------------------------------------ */
-.hero { position: relative; isolation: isolate; }
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 24px -18vw -8% -18vw;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(36% 46% at 16% 34%, rgba(90, 143, 168, .34), transparent 70%),
-    radial-gradient(28% 38% at 80% 24%, rgba(201, 169, 97, .14), transparent 70%),
-    radial-gradient(32% 42% at 62% 86%, rgba(77, 184, 168, .14), transparent 70%);
-  filter: blur(42px);
-  opacity: .6;
-}
-.hero__heading { display: flex; flex-direction: column; gap: 14px; margin-bottom: 26px; font-weight: inherit; }
-.hero__heading .hero__title { display: block; margin-bottom: 0; }
-.hero__role {
-  display: block;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(24px, 3.4vw, 34px);
-  line-height: 1.2;
-  letter-spacing: -.01em;
-  color: var(--accent-primary);
-}
-.hero .hero__lead {
-  font-family: var(--sans);
-  font-style: normal;
-  font-weight: 300;
-  font-size: clamp(16.5px, 1.8vw, 18.5px);
-  line-height: 1.7;
-  color: var(--text-body);
-  max-width: 54ch;
-  margin-bottom: 30px;
-}
-.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* ---- Competências: processo em 4 etapas ------------------------------------ */
 .process {
@@ -385,14 +333,14 @@
   flex-direction: column;
   gap: 7px;
   padding-top: 14px;
-  border-top: 1px solid var(--line-hair);
+  border-top: 1px dashed var(--line-soft);
   font-size: 14px;
   line-height: 1.45;
   color: var(--accent-primary);
 }
 .process__seen { margin-top: auto; padding-top: 6px; font-size: 13px; color: var(--text-meta); }
-.process__seen a { color: var(--accent-primary); text-underline-offset: 3px; text-decoration-color: var(--accent-secondary); }
-.process__seen a:hover { color: var(--accent-bright); }
+.process__seen a, .recog__text a { color: var(--accent-primary); text-underline-offset: 3px; text-decoration-color: var(--accent-secondary); }
+.process__seen a:hover, .recog__text a:hover { color: var(--accent-bright); }
 
 .toolbox__title {
   font-family: var(--serif);
@@ -410,7 +358,7 @@
   border-bottom: 1px solid var(--line-hair);
 }
 .toolbox dt { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--accent-primary); padding-top: 3px; }
-.toolbox dd { font-size: 15px; line-height: 1.6; color: var(--text-body); }
+.toolbox dd { font-size: 15px; line-height: 1.6; color: var(--text-body); max-width: 72ch; }
 
 /* ---- Reconhecimentos ------------------------------------------------------- */
 .recog__grid {
@@ -426,6 +374,7 @@
   border-left: 2px solid var(--accent-secondary);
   border-radius: var(--radius);
   padding: 22px 24px;
+  min-width: 0;
 }
 .recog__kicker { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--accent-primary); }
 .recog__title {
@@ -438,61 +387,47 @@
 }
 .recog__text { font-size: 14.5px; line-height: 1.6; color: var(--text-body); }
 
-/* ---- Luz que segue o cursor nos cards de case ------------------------------ */
-.case-card { position: relative; isolation: isolate; }
-.case-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--grid-rgb), .10), transparent 70%);
-  opacity: 0;
-  transition: opacity .25s ease;
+/* ---- Contato --------------------------------------------------------------- */
+.contact__lead {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.4;
+  color: var(--text-primary);
+  max-width: 42ch;
+  margin: 6px 0 30px;
+  text-wrap: balance;
 }
-@media (hover: hover) and (pointer: fine) {
-  .case-card:hover::after { opacity: 1; }
-}
+.contact__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
 
 /* ---- Movimento ------------------------------------------------------------- */
 @media (prefers-reduced-motion: no-preference) {
-  .hero::before { animation: aurora 22s ease-in-out infinite alternate; }
+  /* Entrada das seções: só transform, o texto nunca fica escondido */
+  .js .reveal.is-visible { animation: revealUp .6s cubic-bezier(.22,.61,.36,1); }
 
-  /* Entrada do hero: nome, cargo, texto e ações em sequência */
-  .js .hero__title, .js .hero__role, .js .hero__lead, .js .hero__actions {
-    animation: heroIn .9s cubic-bezier(.16, 1, .3, 1) both;
-  }
-  .js .hero__role    { animation-delay: .08s; }
-  .js .hero__lead    { animation-delay: .16s; }
-  .js .hero__actions { animation-delay: .24s; }
-
-  @supports ((background-clip: text) or (-webkit-background-clip: text)) {
-    .js .hero__title {
-      background: linear-gradient(100deg,
-        var(--text-primary) 42%, var(--accent-bright) 50%, var(--text-primary) 58%) 100% 0 / 260% 100%;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: heroIn .9s cubic-bezier(.16, 1, .3, 1) both, titleShine 2.2s .6s ease-out both;
-    }
-  }
+  /* Desenhos se traçam uma única vez. Sem JS, aparecem prontos. */
+  .js .bp-draw .d { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .js .bp-draw .t { opacity: 0; }
+  .js .bp-draw.is-drawn .d { animation: bpDraw .7s ease-out both; }
+  .js .bp-draw.is-drawn .t { animation: bpFade .4s ease-out both; }
+  .js .bp-draw.is-drawn .d2 { animation-delay: .5s; }
+  .js .bp-draw.is-drawn .d3 { animation-delay: 1s; }
+  .js .bp-draw.is-drawn .d4 { animation-delay: 1.45s; }
+  .js .bp-draw.is-drawn .d5 { animation-delay: 1.9s; }
+  .js .bp-draw.is-drawn .t2 { animation-delay: .9s; }
+  .js .bp-draw.is-drawn .t3 { animation-delay: 1.9s; }
 
   /* Processo: o traço se desenha e as etapas acendem em ordem */
   .js #skills.reveal:not(.is-visible) .process::before { transform: scaleX(0); }
-  .js #skills.reveal.is-visible .process::before { transition: transform 1.4s cubic-bezier(.22, .61, .36, 1) .15s; }
+  .js #skills.reveal.is-visible .process::before { transition: transform 1.2s cubic-bezier(.22, .61, .36, 1) .1s; }
   .js #skills.is-visible .process__marker { animation: markerOn .5s ease-out both; }
-  .js #skills.is-visible .process__step:nth-child(2) .process__marker { animation-delay: .45s; }
-  .js #skills.is-visible .process__step:nth-child(3) .process__marker { animation-delay: .8s; }
-  .js #skills.is-visible .process__step:nth-child(4) .process__marker { animation-delay: 1.15s; }
-  .js #skills.is-visible .process__step:nth-child(1) .process__marker { animation-delay: .1s; }
+  .js #skills.is-visible .process__step:nth-child(2) .process__marker { animation-delay: .35s; }
+  .js #skills.is-visible .process__step:nth-child(3) .process__marker { animation-delay: .6s; }
+  .js #skills.is-visible .process__step:nth-child(4) .process__marker { animation-delay: .85s; }
 }
-@keyframes aurora {
-  0%   { transform: translate3d(0, 0, 0) scale(1); }
-  50%  { transform: translate3d(3%, -4%, 0) scale(1.08); }
-  100% { transform: translate3d(-4%, 3%, 0) scale(1.02); }
-}
-@keyframes heroIn { from { transform: translateY(26px); } to { transform: none; } }
-@keyframes titleShine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes revealUp { from { transform: translateY(16px); } to { transform: none; } }
+@keyframes bpDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes bpFade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes markerOn {
   from { border-color: var(--accent-secondary); box-shadow: none; }
   to   { border-color: var(--accent-bright); box-shadow: 0 0 0 4px var(--tint-strong); }
@@ -500,12 +435,35 @@
 
 /* ---- Responsivo ------------------------------------------------------------ */
 @media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 116px; }
+  .hero__art--full { display: none; }
+  .hero__art--compact { display: block; max-width: 420px; }
   .process { grid-template-columns: 1fr 1fr; row-gap: 36px; }
   .process::before { display: none; }
 }
 @media (max-width: 760px) {
+  .about__grid { grid-template-columns: 1fr; gap: 24px; }
+
+  .results__list { grid-template-columns: 1fr; }
+  .results__list li + li { border-left: none; border-top: 1px dashed var(--line-soft); }
+
+  /* Case no celular: desenho sempre acima do texto */
+  .case-card { grid-template-columns: minmax(0, 1fr); }
+  .case-card__cover,
+  .case-card:nth-child(even) .case-card__cover {
+    order: 0;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+    border: none;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .case-card__body { padding: 22px 22px 24px; }
+  .case-card__track { top: 24px; left: 26px; }
+  .case-card__wordmark { padding: 0 26px 24px; }
+  .case-card__art { inset: 48px 8px 12px; width: calc(100% - 16px); height: calc(100% - 60px); }
+  .case-card__art.draw text { font-size: 18px; }
+
   .recog__grid { grid-template-columns: 1fr; gap: 12px; }
-  .recog__item { min-width: 0; }
 
   /* Processo vira linha do tempo vertical */
   .process { grid-template-columns: 1fr; gap: 30px; }
@@ -526,4 +484,7 @@
   .js #skills.reveal:not(.is-visible) .process::before { transform: scaleY(0); }
 
   .toolbox__row { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (max-width: 560px) {
+  .hero { padding-top: 136px; }
 }
