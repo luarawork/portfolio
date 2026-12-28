@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
   <url>
     <loc>https://luara.work/</loc>
@@ -80,4 +81,32 @@
     <lastmod>2026-12-28</lastmod>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://luara.work/cases/cliente-no-centro.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://luara.work/cases/cliente-no-centro.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://luara.work/en/cases/cliente-no-centro.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://luara.work/es/cases/cliente-no-centro.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://luara.work/cases/cliente-no-centro.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://luara.work/en/cases/cliente-no-centro.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://luara.work/cases/cliente-no-centro.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://luara.work/en/cases/cliente-no-centro.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://luara.work/es/cases/cliente-no-centro.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://luara.work/cases/cliente-no-centro.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://luara.work/es/cases/cliente-no-centro.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://luara.work/cases/cliente-no-centro.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://luara.work/en/cases/cliente-no-centro.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://luara.work/es/cases/cliente-no-centro.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://luara.work/cases/cliente-no-centro.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+  </url>
+
 </urlset>

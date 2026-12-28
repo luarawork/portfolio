@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>El cliente en el centro, solo — Estudio independiente · Luara Oliveira</title>
+<meta name="description" content="Un restaurante cambió la carta y el pedido al camarero por un sitio web. Analicé qué cambió para quien se sienta a la mesa."/>
+<link rel="canonical" href="https://luara.work/es/cases/cliente-no-centro.html"/>
+
+<link rel="alternate" hreflang="pt-BR" href="https://luara.work/cases/cliente-no-centro.html"/>
+<link rel="alternate" hreflang="en" href="https://luara.work/en/cases/cliente-no-centro.html"/>
+<link rel="alternate" hreflang="es" href="https://luara.work/es/cases/cliente-no-centro.html"/>
+<link rel="alternate" hreflang="x-default" href="https://luara.work/cases/cliente-no-centro.html"/>
+
+<meta property="og:type" content="article"/>
+<meta property="og:locale" content="es_ES"/>
+<meta property="og:title" content="El cliente en el centro, solo · Luara Oliveira"/>
+<meta property="og:description" content="Un restaurante cambió la carta y el pedido al camarero por un sitio web. Analicé qué cambió para quien se sienta a la mesa."/>
+<meta property="og:image" content="https://luara.work/assets/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/case.css"/>
+
+<!-- ── Cor-assinatura: rosa-gengibre sobre ameixa escuro ── -->
+<style>
+:root {
+  --bg-base:#1a0e17; --bg-card:#271723; --bg-hover:#352031;
+  --accent-primary:#E58FA0; --accent-bright:#F1B0BD; --accent-secondary:#D98899;
+  --text-primary:#f8edf0; --text-body:#d6c2ca; --text-meta:#bea8b2;
+  --line-soft:rgba(229,143,160,.24); --line-hair:rgba(229,143,160,.11);
+  --tint-accent:rgba(229,143,160,.07); --tint-strong:rgba(229,143,160,.15);
+  --nav-bg:rgba(26,14,23,.88); --grid-rgb:229,143,160;
+  --serif:'Playfair Display',Georgia,serif;
+}
+.case-fab { min-height: 44px; }
+.case-section h3.sub { font-family: var(--serif); font-weight: 600; font-size: 22px; line-height: 1.3; color: var(--text-primary); margin: 44px 0 16px; }
+.lead { font-size: 16px; line-height: 1.8; color: var(--text-body); max-width: 64ch; margin-bottom: 24px; }
+.note { margin-top: 18px; font-size: 13.5px; line-height: 1.6; color: var(--text-meta); max-width: 64ch; }
+@media (pointer: coarse) { .case-index a { min-height: 44px; display: flex; align-items: center; padding-top: 0; padding-bottom: 0; } }
+
+/* Jornada em duas raias */
+.journey .bpd__flow { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.journey .bpd__flow li { grid-row: 1; grid-column: var(--col); justify-content: flex-start; font-size: 13px; }
+.journey .bpd__flow li::before, .journey .bpd__flow li::after { display: none; }
+.journey .step-n { font-family: var(--mono); font-size: 12px; color: var(--accent-primary); }
+
+/* Contagem por gravidade */
+.counts { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+.counts li { border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 18px; background: var(--bg-base); }
+.counts strong { display: block; font-family: var(--serif); font-weight: 600; font-size: 40px; line-height: 1.1; color: var(--accent-primary); }
+.counts span { font-size: 14px; color: var(--text-body); }
+
+/* Telas recriadas */
+.pair { margin-top: 28px; }
+.pair__screens { display: grid; grid-template-columns: repeat(2, minmax(0, 280px)); justify-content: space-evenly; align-items: start; gap: 32px 24px; }
+.pair--single .pair__screens { grid-template-columns: minmax(0, 280px); justify-content: center; }
+.pair__label { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-meta); margin-bottom: 12px; text-align: center; }
+.pair__label--after { color: var(--accent-primary); }
+.pair__caption { margin-top: 24px; }
+.pair__marks { list-style: none; counter-reset: mark; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; line-height: 1.55; color: var(--text-body); }
+.pair__marks li { counter-increment: mark; display: flex; gap: 10px; align-items: baseline; }
+.pair__marks li::before { content: counter(mark); flex: none; width: 20px; height: 20px; border-radius: 50%; background: #f2f2f4; color: #141416; font-family: var(--mono); font-size: 11px; line-height: 20px; text-align: center; }
+.pair__why { margin-top: 16px; font-size: 15.5px; line-height: 1.7; color: var(--text-primary); max-width: 62ch; }
+.table-scene { width: 100%; max-width: 280px; margin: 0 auto; align-self: center; color: var(--text-primary); }
+.table-scene svg { display: block; width: 100%; height: auto; }
+
+/* moldura de celular, igual em todas as telas */
+.phone { width: 100%; max-width: 280px; margin: 0 auto; padding: 8px; border: 1.5px solid var(--line-soft); border-radius: 30px; background: #0c0a0c; }
+.phone__screen { height: 500px; overflow: hidden; border-radius: 22px; display: flex; flex-direction: column; font-family: var(--sans); text-align: left; }
+.phone__bar { padding: 16px 16px 10px; font-size: 14px; font-weight: 500; border-bottom: 1px solid; }
+.phone__list { display: flex; flex-direction: column; gap: 14px; padding: 16px 14px; }
+.m-card, .m-row, .m-line, .m-warn { border: 1px solid; border-radius: 10px; flex: none; }
+.m-card { padding: 12px; }
+.m-row { display: flex; gap: 10px; align-items: center; padding: 10px; }
+.m-row .m-dish { width: 46px; flex: none; }
+.m-row__text { flex: 1; min-width: 0; }
+.m-line { display: flex; justify-content: space-between; gap: 8px; padding: 9px 10px; font-size: 13px; }
+.m-line + .m-line { margin-top: 6px; }
+.m-name { font-size: 14px; font-weight: 500; line-height: 1.35; }
+.m-desc { font-size: 12px; line-height: 1.5; }
+.m-price { font-size: 14px; font-weight: 500; }
+.m-small { font-size: 11.5px; line-height: 1.45; }
+.m-step__name { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
+.m-btn { display: block; margin-top: 10px; padding: 9px; border-radius: 6px; font-size: 12.5px; font-weight: 500; text-align: center; }
+.m-big { font-size: 17px; font-weight: 500; line-height: 1.35; }
+.m-warn { padding: 11px 12px; font-size: 12.5px; line-height: 1.5; }
+.m-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.m-chips span { font-size: 11px; line-height: 1.4; border: 1px solid; border-radius: 999px; padding: 3px 9px; }
+.m-seg { display: flex; gap: 4px; margin-top: 8px; }
+.m-seg i { flex: 1; height: 6px; border-radius: 3px; background: var(--bg-hover); }
+.m-seg i.on { background: var(--accent-primary); }
+.m-dish { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* antes: tons neutros */
+.phone--before .phone__screen { background: #1d1d20; color: #ececee; }
+.phone--before .phone__bar { border-color: #38383d; }
+.phone--before .m-card, .phone--before .m-row, .phone--before .m-line { background: #28282c; border-color: #3c3c42; }
+.phone--before .m-warn { border-color: #8a8a92; }
+.phone--before .m-desc, .phone--before .m-small, .phone--before .m-step__name { color: #bdbdc4; }
+.phone--before .m-card .m-desc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.phone--before .m-btn { background: #47474e; color: #fff; }
+.phone--before .m-btn--strong { background: #f2f2f4; color: #141416; font-size: 14px; font-weight: 700; padding: 12px; margin: 0; }
+.phone--before .m-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.phone--before .m-thumb { width: 36px; flex: none; color: #bdbdc4; }
+.phone--before .m-card .m-price { text-align: center; margin: 14px 0 12px; }
+.m-dialog { background: #f2f2f4; color: #141416; border-radius: 12px; padding: 18px 16px; text-align: center; box-shadow: 0 0 0 100vmax rgba(0,0,0,.35); }
+.m-dialog p + p { margin-top: 6px; }
+.phone--before .m-dialog .m-btn { background: #141416; }
+.m-status { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.m-status li { display: flex; justify-content: space-between; border: 1px solid #3c3c42; border-radius: 8px; padding: 11px 12px; font-size: 13px; color: #bdbdc4; }
+.m-status li.is-now { border-color: #ececee; color: #fff; font-weight: 500; }
+
+/* o problema: contorno e número */
+.mark { position: relative; display: block; outline: 1.5px dashed #f2f2f4; outline-offset: 4px; border-radius: 2px; }
+.mark::after { content: attr(data-n); position: absolute; top: -13px; right: -11px; z-index: 2; width: 18px; height: 18px; border-radius: 50%; background: #f2f2f4; color: #141416; font-family: var(--mono); font-size: 11px; font-weight: 500; line-height: 18px; text-align: center; }
+
+/* depois: cor-assinatura */
+.phone--after .phone__screen { background: var(--bg-base); color: var(--text-primary); }
+.phone--after .phone__bar { border-color: var(--line-soft); }
+.phone--after .m-card, .phone--after .m-row, .phone--after .m-line, .phone--after .m-warn { background: var(--bg-card); border-color: var(--line-soft); }
+.phone--after .m-card { padding: 0 0 12px; overflow: hidden; }
+.phone--after .m-card--pad { padding: 14px 12px; }
+.phone--after .m-photo { display: flex; justify-content: center; padding: 10px 0; color: var(--accent-primary); border-bottom: 1px solid var(--line-soft);
+  background:
+    linear-gradient(rgba(var(--grid-rgb), .09) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(90deg, rgba(var(--grid-rgb), .09) 1px, transparent 1px) 0 0 / 16px 16px; }
+.phone--after .m-photo .m-dish { width: 130px; stroke-width: 1.5; }
+.phone--after .m-row .m-dish { color: var(--accent-primary); }
+.phone--after .m-body { padding: 10px 12px 0; }
+.phone--after .m-desc, .phone--after .m-small, .phone--after .m-step__name { color: var(--text-body); }
+.phone--after .m-card .m-desc { margin: 4px 0 8px; }
+.phone--after .m-btn { background: var(--accent-primary); color: var(--bg-base); }
+.phone--after .m-chips span { border-color: var(--accent-primary); }
+.phone--after .m-done { color: var(--accent-bright); font-size: 12px; font-weight: 500; white-space: nowrap; }
+
+/* Service blueprint em raias */
+.svc { width: 100%; border-collapse: collapse; }
+.svc th, .svc td { border-top: 1px dashed var(--line-soft); padding: 14px 10px; text-align: left; vertical-align: top; }
+.svc thead th { border-top: 0; font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-meta); }
+.svc thead th:last-child { color: var(--accent-primary); }
+.svc tbody th { width: 96px; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 15px; color: var(--text-primary); }
+.svc ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.svc li { font-size: 13px; line-height: 1.4; padding: 6px 10px; border: 1px solid var(--line-soft); border-radius: var(--radius); background: var(--bg-card); color: var(--text-body); }
+.svc td:last-child li { border-color: var(--accent-primary); color: var(--text-primary); }
+
+/* Listas e tabelas */
+.plain { padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 15.5px; line-height: 1.6; color: var(--text-body); }
+.plain li::marker { color: var(--accent-primary); }
+.fronts { display: grid; grid-template-columns: repeat(auto-fit, minmax(134px, 1fr)); gap: 12px; }
+.fronts .card { padding: 18px; }
+.fronts h4 { font-family: var(--serif); font-weight: 600; font-size: 16px; line-height: 1.3; color: var(--text-primary); margin-bottom: 8px; }
+.stack td:first-child { white-space: normal; }
+.num { width: 44px; }
+details { border: 1px solid var(--line-soft); border-radius: var(--radius); background: var(--bg-base); }
+details + details { margin-top: 12px; }
+summary { min-height: 52px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 10px 18px; cursor: pointer; font-family: var(--serif); font-weight: 600; font-size: 18px; color: var(--text-primary); list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: '+'; font-family: var(--mono); font-size: 18px; color: var(--accent-primary); width: 14px; }
+details[open] summary::before { content: '−'; }
+summary span { font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-meta); }
+summary:hover { background: var(--bg-hover); }
+details .case-table { border: 0; border-top: 1px solid var(--line-soft); border-radius: 0; background: transparent; }
+details .case-table td, details .case-table th { padding: 12px 14px; font-size: 14px; }
+details .case-table th { font-size: 10.5px; }
+
+@media (max-width: 900px) {
+  .journey .bpd__flow { grid-template-columns: minmax(0, 1fr); }
+  .journey .bpd__flow li { grid-row: auto; grid-column: auto; min-height: 0; }
+}
+@media (max-width: 760px) {
+  .counts { grid-template-columns: repeat(2, 1fr); }
+  .case-table.stack, .stack tbody, .stack tr, .stack td { display: block; width: 100%; }
+  .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .stack tr { border-top: 1px solid var(--line-soft); padding: 10px 0; }
+  .case-table.stack td, details .case-table.stack td { border-top: 0; padding: 4px 14px; }
+  .stack td::before { content: attr(data-label); display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-primary); }
+  .svc, .svc tbody, .svc tr, .svc th, .svc td { display: block; width: 100%; }
+  .svc thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .svc tr { border-top: 1px dashed var(--line-soft); padding: 14px 0; }
+  .svc th, .svc td { border-top: 0; padding: 4px 0; }
+  .svc tbody th { width: 100%; font-size: 18px; }
+  .svc td::before { content: attr(data-label); display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-meta); margin-bottom: 6px; }
+}
+@media (max-width: 640px) {
+  .pair__screens { grid-template-columns: minmax(0, 280px); justify-content: center; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Luara Oliveira",
+  "jobTitle": "UX/UI Designer",
+  "url": "https://luara.work/",
+  "sameAs": [
+    "https://www.linkedin.com/in/luarawork/",
+    "https://github.com/luarawork",
+    "https://www.behance.net/luarawork",
+    "https://medium.com/@luarawork"
+  ]
+}
+</script>
+</head>
+
+<body class="case">
+<a class="skip-link" href="#content">Saltar al contenido</a>
+
+<nav class="nav" aria-label="Navegación principal">
+  <div class="nav__inner">
+  <a class="nav__brand" href="../index.html">Luara Oliveira</a>
+  <div class="nav__right">
+    <div class="nav__socials">
+      <a class="icon-btn" href="https://www.linkedin.com/in/luarawork/" target="_blank" rel="noopener" aria-label="LinkedIn (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.8 0 0 .78 0 1.74v20.52C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.74V1.74C24 .78 23.2 0 22.22 0z"/></svg></a>
+      <a class="icon-btn" href="https://github.com/luarawork" target="_blank" rel="noopener" aria-label="GitHub (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.37.5 0 5.78 0 12.29c0 5.21 3.44 9.63 8.2 11.19.6.11.82-.25.82-.57 0-.28-.01-1.02-.02-2-3.34.71-4.04-1.58-4.04-1.58-.55-1.36-1.33-1.73-1.33-1.73-1.09-.73.08-.71.08-.71 1.2.08 1.84 1.21 1.84 1.21 1.07 1.8 2.81 1.28 3.5.98.11-.76.42-1.28.76-1.57-2.67-.3-5.47-1.31-5.47-5.83 0-1.29.47-2.34 1.24-3.17-.12-.3-.54-1.52.12-3.16 0 0 1.01-.32 3.3 1.21a11.6 11.6 0 0 1 6 0c2.28-1.53 3.29-1.21 3.29-1.21.66 1.64.24 2.86.12 3.16.77.83 1.23 1.88 1.23 3.17 0 4.53-2.81 5.52-5.49 5.81.43.36.81 1.08.81 2.18 0 1.58-.01 2.85-.01 3.24 0 .32.21.69.83.57A12.02 12.02 0 0 0 24 12.29C24 5.78 18.63.5 12 .5z"/></svg></a>
+      <a class="icon-btn" href="https://medium.com/@luarawork" target="_blank" rel="noopener" aria-label="Medium (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg></a>
+      <a class="icon-btn" href="https://www.behance.net/luarawork" target="_blank" rel="noopener" aria-label="Behance (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 8.6c.5 0 .96.04 1.38.13.42.08.77.22 1.07.42.3.2.53.46.7.8.16.34.24.76.24 1.27 0 .55-.13 1-.38 1.37-.25.36-.62.66-1.1.88.66.2 1.16.53 1.5 1 .33.47.5 1.04.5 1.7 0 .54-.1 1-.32 1.4-.2.4-.49.72-.84.97-.36.25-.77.43-1.23.55-.46.12-.93.18-1.4.18H2V8.6h6.2zm-.37 4.04c.42 0 .76-.1 1.03-.3.27-.2.4-.53.4-.97 0-.25-.04-.45-.13-.6a.94.94 0 0 0-.36-.37 1.5 1.5 0 0 0-.5-.18 3.4 3.4 0 0 0-.6-.05H4.84v2.47h2.99zm.16 4.24c.23 0 .45-.02.66-.07.2-.04.39-.12.54-.23.15-.1.28-.25.37-.43.09-.18.13-.41.13-.69 0-.54-.15-.93-.46-1.16-.3-.23-.71-.34-1.22-.34h-3.4v2.92h3.38zM16.4 16.6c.36.35.88.52 1.55.52.48 0 .9-.12 1.25-.36.35-.24.56-.5.64-.76h2.05c-.33 1.02-.83 1.74-1.51 2.18-.68.44-1.5.66-2.46.66-.67 0-1.27-.1-1.81-.32a3.8 3.8 0 0 1-1.37-.92 4.1 4.1 0 0 1-.86-1.42 5.2 5.2 0 0 1-.3-1.82c0-.64.1-1.24.31-1.78.2-.55.5-1.02.88-1.42.38-.4.83-.71 1.36-.94a4.5 4.5 0 0 1 1.78-.34c.71 0 1.33.14 1.86.41.53.28.96.65 1.3 1.12.34.47.58 1 .73 1.6.15.6.2 1.22.16 1.88h-6.1c0 .68.23 1.25.6 1.6zm2.72-4.36c-.28-.31-.74-.48-1.32-.48-.38 0-.7.07-.95.2-.25.13-.46.29-.61.48-.15.19-.26.39-.32.6-.06.21-.1.4-.11.57h3.78c-.06-.59-.25-1.04-.47-1.37zM15 8.9h4.74v1.16H15V8.9z"/></svg></a>
+    </div>
+    <div class="lang" role="group" aria-label="Seleccionar idioma">
+      <a href="../../cases/cliente-no-centro.html" hreflang="pt-BR" lang="pt-BR">PT</a>
+      <a href="../../en/cases/cliente-no-centro.html" hreflang="en" lang="en">EN</a>
+      <a href="cliente-no-centro.html" hreflang="es" aria-current="true" lang="es">ES</a>
+    </div>
+  </div>
+  </div>
+</nav>
+
+<main id="content">
+
+  <a class="case-fab" href="../index.html#cases">Portafolio</a>
+  <nav class="case-index" aria-label="En este caso">
+    <p class="case-index__title">En este caso</p>
+    <ol>
+      <li><a href="#ctx" data-sec="ctx">Contexto</a></li>
+      <li><a href="#crit" data-sec="crit">Momento crítico</a></li>
+      <li><a href="#met" data-sec="met">Método</a></li>
+      <li><a href="#ach" data-sec="ach">Lo que encontré</a></li>
+      <li><a href="#ad" data-sec="ad">Antes y después</a></li>
+      <li><a href="#bp" data-sec="bp">Blueprint</a></li>
+      <li><a href="#auto" data-sec="auto">Automatización</a></li>
+      <li><a href="#est" data-sec="est">Estrategia</a></li>
+      <li><a href="#med" data-sec="med">Medición</a></li>
+      <li><a href="#probs" data-sec="probs">Los 35 problemas</a></li>
+      <li><a href="#ai" data-sec="ai">Uso de IA</a></li>
+      <li><a href="#fim" data-sec="fim">Para cerrar</a></li>
+    </ol>
+  </nav>
+  <header class="case-hero">
+    <div class="case-hero__top">
+      <span class="selo selo--autoral">Estudio independiente</span>
+      <span class="case-hero__track">Service Design · UX/UI</span>
+    </div>
+    <h1 class="case-hero__title">El cliente en el centro, <em>solo</em></h1>
+    <p class="case-hero__lead">Un restaurante cambió la carta y el pedido al camarero por un sitio web. Analicé qué cambió para quien se sienta a la mesa.</p>
+    <div class="case-hero__tags tags" aria-label="Disciplinas tratadas">
+      <span class="tag">Evaluación heurística</span><span class="tag">Service Blueprint</span><span class="tag">Accesibilidad</span><span class="tag">UX Writing</span><span class="tag">Estrategia</span>
+    </div>
+    <dl class="case-summary">
+      <div class="case-summary__row"><dt>Problema</dt><dd>El pedido pasó a un sitio web, sin carta impresa a mano. El trabajo de conducir la comida quedó en manos del cliente.</dd></div>
+      <div class="case-summary__row"><dt>Mi papel</dt><dd>Estudio independiente, hecho como cliente de la casa: investigación, análisis, propuestas de pantalla y estrategia</dd></div>
+      <div class="case-summary__row"><dt>Base</dt><dd>Tres visitas después del cambio, revisión del sitio y opiniones públicas de otros clientes</dd></div>
+      <div class="case-summary__row"><dt>Escala</dt><dd>35 problemas, cada uno con evidencia, impacto y recomendación</dd></div>
+      <div class="case-summary__row case-summary__row--result"><dt>Entrega</dt><dd>El análisis completo se envió a la gerencia. Las propuestas no se implementaron ni se probaron, así que no hay resultado medido.</dd></div>
+    </dl>
+  </header>
+
+  <!-- Ilustrações de pratos genéricos, no traço do blueprint -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="prato-niguiri" viewBox="0 0 120 80">
+      <path d="M8 74H112"/><path d="M24 60C22 48 38 44 60 44s38 4 36 16c-2 8-18 9-36 9s-34-1-36-9Z"/><path d="M36 57l4 3M52 60l5-1M70 58l4 3M84 56l3 2"/>
+      <path d="M14 50C26 28 50 20 72 22s36 14 34 27c-16-8-36-11-54-9-16 2-28 6-38 10Z"/><path d="M38 30l10 11M55 24l12 14M74 24l12 15M90 30l9 12"/>
+    </symbol>
+    <symbol id="prato-temaki" viewBox="0 0 120 80">
+      <path d="M26 24l34 52 36-56"/><path d="M26 24c16 9 50 8 70-4"/><path d="M38 42l34 14M50 61l25-27M33 35l20-6"/><path d="M38 25l4-15 14 3-3 17M56 28l3-20 14 2-4 18M72 26l8-14 11 6-8 6"/>
+    </symbol>
+    <symbol id="prato-guioza" viewBox="0 0 120 80">
+      <path d="M8 74H112"/><path d="M10 66c2-30 46-34 56 0Z"/><path d="M22 47l5 8M33 42l2 10M46 43l-3 9M55 49l-6 7"/><path d="M62 66c4-30 44-32 50 0H66"/><path d="M74 46l4 8M86 42l1 10M98 45l-3 9"/>
+    </symbol>
+    <symbol id="prato-harumaki" viewBox="0 0 120 80">
+      <path d="M8 74H112"/><path d="M14 56l40-28c8-4 18 8 10 14L26 70c-8 4-18-8-12-14Z"/><path d="M54 28c-2 6 4 14 10 14"/><path d="M52 62l40-28c8-4 18 8 10 14L68 72"/><path d="M92 34c-2 6 4 14 10 14M28 52l8 10M40 44l8 10"/>
+    </symbol>
+    <symbol id="prato-sorvete" viewBox="0 0 120 80">
+      <path d="M32 40h56c-2 18-13 28-28 28S34 58 32 40Z"/><path d="M46 76h28M60 68v8"/><path d="M40 40c0-14 9-22 20-22s20 8 20 22"/><path d="M62 18c2-10 12-12 18-9-3 8-10 11-18 9Z"/>
+    </symbol>
+  </svg>
+
+  <section class="case-section reveal" aria-labelledby="ctx">
+    <h2 class="case-title" id="ctx">Contexto</h2>
+    <div class="prose">
+      <p>Un restaurante japonés que sirve un menú por pasos, y lo presenta como una experiencia, empezó a recibir los pedidos por un sitio web, en el móvil del cliente. La carta impresa salió de las mesas sin transición y sin preparar a nadie.</p>
+      <p>Un menú por pasos no es un bufé libre: lo que importa es el recorrido, el ritmo y quién conduce la mesa, no la cantidad.</p>
+      <p>Ya era cliente antes del cambio. Volví tres veces, con distintas compañías, y las tres visitas quedaron por debajo de lo que conocía. Rara vez fue un gran error. Fue la acumulación de pequeños fallos: cada uno genera un poco de fricción y, sumados, pesan más que la buena comida.</p>
+    </div>
+    <div class="highlight">
+      <p class="highlight__label">Lo que vale la pena conservar</p>
+      <ul>
+        <li><span class="mk">✓</span> La comida</li>
+        <li><span class="mk">✓</span> El ambiente</li>
+        <li><span class="mk">✓</span> Camareros que conocen los platos y saben qué combina con qué</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="case-section case-section--band reveal" aria-labelledby="crit">
+    <h2 class="case-title" id="crit">El momento crítico</h2>
+    <p class="lead">La peor de las tres visitas, paso a paso.</p>
+    <figure class="bpd journey" aria-label="Recorrido de la peor visita, en dos carriles">
+      <div class="bpd__lane bpd__lane--solo">
+        <p class="bpd__name">Yo</p>
+        <ol class="bpd__flow">
+          <li style="--col:1"><span class="step-n">1</span> El menú por pasos se abre incompleto, sin botón para elegir varios platos.</li>
+          <li style="--col:3"><span class="step-n">3</span> El equipo busca una carta impresa, que no llega a la mesa.</li>
+          <li style="--col:4"><span class="step-n">4</span> Sugieren descargar la aplicación, y el error sigue.</li>
+          <li style="--col:5"><span class="step-n">5</span> Pido de memoria, porque ya conocía los platos.</li>
+        </ol>
+      </div>
+      <div class="bpd__lane">
+        <p class="bpd__name">Quien me acompañaba</p>
+        <ol class="bpd__flow">
+          <li style="--col:2"><span class="step-n">2</span> Su pedido avanza con normalidad.</li>
+          <li style="--col:5"><span class="step-n">5</span> Ya casi ha terminado de comer.</li>
+        </ol>
+      </div>
+      <figcaption class="bp-caption">Diagrama ilustrativo</figcaption>
+    </figure>
+    <p class="pull">Quien fuera por primera vez no habría tenido qué pedir de memoria.</p>
+    <figure class="pair pair--single">
+      <div class="pair__screens">
+        <div class="phone phone--before" role="img" aria-label="Menú por pasos incompleto: tres pasos con platos marcados como incluidos y sin botón para elegir. El botón más destacado invita a saltar el paso.">
+          <div class="phone__screen">
+            <div class="phone__bar">Restaurante · Menú por pasos</div>
+            <div class="phone__list">
+              <div class="mark" data-n="1"><div class="m-step"><p class="m-step__name">Paso 1 · Entrante</p><div class="m-line"><span>Gyozas</span><span class="m-small">Incluido</span></div></div></div>
+              <div class="m-step"><p class="m-step__name">Paso 2 · Principal</p><div class="m-line"><span>Niguiri de salmón</span><span class="m-small">Incluido</span></div><div class="m-line"><span>Temaki de atún</span><span class="m-small">Incluido</span></div></div>
+              <div class="m-step"><p class="m-step__name">Paso 3 · Postre</p><div class="m-line"><span>Helado de té verde</span><span class="m-small">Incluido</span></div></div>
+              <div class="mark" data-n="2"><span class="m-btn m-btn--strong">Saltar este paso</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="pair__caption">
+        <ol class="pair__marks">
+          <li>Los platos aparecen como incluidos, pero no hay botón para elegirlos.</li>
+          <li>El botón más fuerte de la pantalla invita a saltar el paso.</li>
+        </ol>
+        <p class="bp-caption">Pantalla recreada con fines ilustrativos</p>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="case-section reveal" aria-labelledby="met">
+    <h2 class="case-title" id="met">Método</h2>
+    <div class="grid-2">
+      <div class="card"><h3 class="card__title">Visitas</h3><p class="card__text">Uso real, en distintos horarios y con distintas compañías.</p></div>
+      <div class="card"><h3 class="card__title">Evaluación heurística</h3><p class="card__text">Los principios de usabilidad de Nielsen, una lista de buenas prácticas para encontrar problemas en interfaces.</p></div>
+      <div class="card"><h3 class="card__title">Accesibilidad y textos</h3><p class="card__text">Contraste, tamaño táctil y nombres de botones según las WCAG, las pautas de accesibilidad web, y lectura de unos 350 textos de la interfaz.</p></div>
+      <div class="card"><h3 class="card__title">Negocio</h3><p class="card__text">Opiniones públicas, competidores y posicionamiento.</p></div>
+    </div>
+    <p class="note">La revisión de accesibilidad fue parcial y no sustituye las pruebas con personas con discapacidad.</p>
+  </section>
+
+  <section class="case-section case-section--band reveal" aria-labelledby="ach">
+    <h2 class="case-title" id="ach">Lo que encontré</h2>
+    <ul class="counts" aria-label="Los 35 problemas por gravedad">
+      <li><strong>5</strong> <span>críticos</span></li>
+      <li><strong>15</strong> <span>altos</span></li>
+      <li><strong>11</strong> <span>medios</span></li>
+      <li><strong>4</strong> <span>bajos</span></li>
+    </ul>
+    <div class="grid-2">
+      <div class="card"><h3 class="card__title">Seguridad y confianza</h3><p class="card__text">Faltan avisos de gluten y lactosa, y el mismo plato tiene ingredientes distintos en páginas distintas.</p></div>
+      <div class="card"><h3 class="card__title">Elegir a ciegas</h3><p class="card__text">De 160 tarjetas de la carta, 71 no tienen foto, 38 no tienen descripción y 102 cortan el texto.</p></div>
+      <div class="card"><h3 class="card__title">La trastienda en la mesa</h3><p class="card__text">Cuando la cocina se llena, el pedido se bloquea y el cliente tiene que volver a intentarlo.</p></div>
+      <div class="card"><h3 class="card__title">Pantalla contra sala</h3><p class="card__text">El pedido sigue en cola cuando la comida ya está en la mesa.</p></div>
+    </div>
+    <figure class="pair">
+      <div class="pair__screens">
+        <div>
+          <p class="pair__label">En el móvil</p>
+          <div class="phone phone--before" role="img" aria-label="Móvil que muestra que el pedido de niguiri de salmón sigue en cola.">
+          <div class="phone__screen">
+            <div class="phone__bar">Restaurante · Mi pedido</div>
+            <div class="phone__list">
+              <p class="m-big">Niguiri de salmón</p>
+              <div class="mark" data-n="1"><ul class="m-status"><li><span>Enviado</span><span>✓</span></li><li class="is-now"><span>En cola</span><span>ahora</span></li><li><span>En preparación</span><span></span></li><li><span>Entregado</span><span></span></li></ul></div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div class="table-scene">
+          <p class="pair__label">En la mesa</p>
+          <svg viewBox="0 0 280 320" role="img" aria-label="Mesa vista desde arriba, con el plato de niguiri ya servido." fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <rect x="12" y="12" width="256" height="296" rx="16" opacity=".35"/>
+            <circle cx="140" cy="150" r="90"/><circle cx="140" cy="150" r="76" opacity=".35"/>
+            <svg x="80" y="110" width="120" height="80" viewBox="0 0 120 80" stroke="#E58FA0"><use href="#prato-niguiri"/></svg>
+            <path d="M244 64v190M254 64v190"/>
+            <circle cx="50" cy="262" r="22"/><circle cx="50" cy="262" r="13" opacity=".35"/>
+            <circle cx="140" cy="150" r="100" stroke="#f2f2f4" stroke-dasharray="5 5"/>
+            <circle cx="213" cy="79" r="11" fill="#f2f2f4" stroke="none"/>
+            <text x="213" y="83" text-anchor="middle" fill="#141416" stroke="none" font-family="DM Mono, monospace" font-size="11">2</text>
+          </svg>
+        </div>
+      </div>
+      <figcaption class="pair__caption">
+        <ol class="pair__marks">
+          <li>El sitio dice que el pedido sigue en cola.</li>
+          <li>El plato ya está en la mesa.</li>
+        </ol>
+        <p class="bp-caption">Pantalla recreada con fines ilustrativos</p>
+      </figcaption>
+    </figure>
+    <h3 class="sub">Otras tres observaciones</h3>
+    <div class="grid-3">
+      <div class="card"><h4 class="card__title">Textos</h4><p class="card__text">Hay buenos mensajes, pero falta un criterio común. Aparecen términos internos del sistema, y los problemas de la operación se trasladan al cliente. Diecinueve textos mencionan al camarero: el propio sitio reconoce que sigue siendo imprescindible.</p></div>
+      <div class="card"><h4 class="card__title">Presencia en Google</h4><p class="card__text">Las páginas de pedido usan el mismo título, y la casa llama a la misma oferta con dos nombres, uno de menú por pasos y otro de bufé libre. Quien llega por uno espera algo distinto de quien llega por el otro.</p></div>
+      <div class="card"><h4 class="card__title">Otros clientes</h4><p class="card__text">Las opiniones públicas señalan la falta de carta física, la dificultad con el pedido digital y platos que no llegan a la mesa.</p></div>
+    </div>
+  </section>
+
+  <section class="case-section reveal" aria-labelledby="ad">
+    <h2 class="case-title" id="ad">Antes y después</h2>
+    <h3 class="sub">Tarjeta del plato</h3>
+    <figure class="pair">
+      <div class="pair__screens">
+        <div>
+          <p class="pair__label">Antes</p>
+          <div class="phone phone--before" role="img" aria-label="Pantalla de antes: en la tarjeta del plato, la foto es pequeña y está en una esquina, el precio queda en medio y la descripción aparece cortada.">
+          <div class="phone__screen">
+            <div class="phone__bar">Restaurante · Carta</div>
+            <div class="phone__list">
+              <div class="m-card">
+                <div class="m-top"><p class="m-name">Niguiri de salmón</p><div class="m-thumb"><div class="mark" data-n="1"><svg class="m-dish" viewBox="0 0 120 80" aria-hidden="true"><use href="#prato-niguiri"/></svg></div></div></div>
+                <div class="m-price"><div class="mark" data-n="2">$10,00</div></div>
+                <div class="mark" data-n="3"><p class="m-desc">Arroz aliñado cubierto con una lámina de salmón fresco</p></div>
+                <span class="m-btn">Añadir</span>
+              </div>
+              <div class="m-card">
+                <div class="m-top"><p class="m-name">Temaki de atún</p><div class="m-thumb"><svg class="m-dish" viewBox="0 0 120 80" aria-hidden="true"><use href="#prato-temaki"/></svg></div></div>
+                <div class="m-price">$10,00</div>
+                <p class="m-desc">Cono de alga relleno de arroz, atún en dados y cebollino</p>
+                <span class="m-btn">Añadir</span>
+              </div>
+              <div class="m-card">
+                <div class="m-top"><p class="m-name">Gyozas</p><div class="m-thumb"><svg class="m-dish" viewBox="0 0 120 80" aria-hidden="true"><use href="#prato-guioza"/></svg></div></div>
+                <div class="m-price">$10,00</div>
+                <p class="m-desc">Empanadillas a la plancha rellenas de carne y verduras</p>
+                <span class="m-btn">Añadir</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div>
+          <p class="pair__label pair__label--after">Después</p>
+          <div class="phone phone--after" role="img" aria-label="Pantalla de después: la tarjeta sigue el orden foto, nombre, descripción completa, precio y botón.">
+          <div class="phone__screen">
+            <div class="phone__bar">Restaurante · Carta</div>
+            <div class="phone__list">
+              <div class="m-card">
+                <div class="m-photo"><svg class="m-dish" viewBox="0 0 120 80" aria-hidden="true"><use href="#prato-niguiri"/></svg></div>
+                <div class="m-body"><p class="m-name">Niguiri de salmón</p><p class="m-desc">Arroz aliñado cubierto con una lámina de salmón fresco.</p><p class="m-price">$10,00</p><span class="m-btn">Añadir</span></div>
+              </div>
+              <div class="m-card">
+                <div class="m-photo"><svg class="m-dish" viewBox="0 0 120 80" aria-hidden="true"><use href="#prato-temaki"/></svg></div>
+                <div class="m-body"><p class="m-name">Temaki de atún</p><p class="m-desc">Cono de alga relleno de arroz, atún en dados y cebollino.</p><p class="m-price">$10,00</p><span class="m-btn">Añadir</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+      <figcaption class="pair__caption">
+        <ol class="pair__marks">
+          <li>La foto es pequeña y está en una esquina.</li>
+          <li>El precio queda en medio y separa el nombre de la descripción.</li>
+          <li>La descripción se corta antes del final.</li>
+        </ol>
+        <p class="pair__why">En el después hay un solo orden de lectura: ver el plato, saber qué lleva, mirar el precio y pedir.</p>
+        <p class="bp-caption">Pantalla recreada con fines ilustrativos</p>
+      </figcaption>
+    </figure>
+    <h3 class="sub">Reglas del menú</h3>
+    <figure class="pair">
+      <div class="pair__screens">
+        <div>
+          <p class="pair__label">Antes</p>
+          <div class="phone phone--before" role="img" aria-label="Pantalla de antes: dos avisos de límite que se contradicen, uno permite tres platos y el otro, dos.">
+          <div class="phone__screen">
+            <div class="phone__bar">Restaurante · Paso 2 de 3</div>
+            <div class="phone__list">
+              <div class="mark" data-n="1"><p class="m-warn">Elige hasta 3 platos en este paso.</p></div>
+              <div class="mark" data-n="2"><p class="m-warn">Cada persona puede pedir como máximo 2 platos en este paso.</p></div>
+              <div class="m-row"><svg class="m-dish" viewBox="0 0 120 80" aria-hidden="true"><use href="#prato-niguiri"/></svg><div class="m-row__text"><p class="m-name">Niguiri de salmón</p></div><span class="m-btn" style="margin:0;padding:6px 10px">Añadir</span></div>
+              <div class="m-row"><svg class="m-dish" viewBox="0 0 120 80" aria-hidden="true"><use href="#prato-temaki"/></svg><div class="m-row__text"><p class="m-name">Temaki de atún</p></div><span class="m-btn" style="margin:0;padding:6px 10px">Añadir</span></div>
+              <div class="m-row"><svg class="m-dish" viewBox="0 0 120 80" aria-hidden="true"><use href="#prato-guioza"/></svg><div class="m-row__text"><p class="m-name">Gyozas</p></div><span class="m-btn" style="margin:0;padding:6px 10px">Añadir</span></div>
+              <span class="m-btn">Revisar pedido</span>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div>
+          <p class="pair__label pair__label--after">Después</p>
+          <div class="phone phone--after" role="img" aria-label="Pantalla de después: un solo contador muestra que se han usado 2 de 6 elecciones.">
+          <div class="phone__screen">
+            <div class="phone__bar">Restaurante · Paso 2 de 3</div>
+            <div class="phone__list">
+              <div class="m-card m-card--pad"><p class="m-big">2 de 6 elecciones usadas</p><div class="m-seg"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+              <div class="m-row"><svg class="m-dish" viewBox="0 0 120 80" aria-hidden="true"><use href="#prato-niguiri"/></svg><div class="m-row__text"><p class="m-name">Niguiri de salmón</p></div><span class="m-done">Elegido ✓</span></div>
+              <div class="m-row"><svg class="m-dish" viewBox="0 0 120 80" aria-hidden="true"><use href="#prato-temaki"/></svg><div class="m-row__text"><p class="m-name">Temaki de atún</p></div><span class="m-done">Elegido ✓</span></div>
+              <div class="m-row"><svg class="m-dish" viewBox="0 0 120 80" aria-hidden="true"><use href="#prato-guioza"/></svg><div class="m-row__text"><p class="m-name">Gyozas</p></div><span class="m-btn" style="margin:0;padding:6px 10px">Añadir</span></div>
+              <span class="m-btn">Revisar pedido</span>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+      <figcaption class="pair__caption">
+        <ol class="pair__marks">
+          <li>Un aviso permite tres platos en este paso.</li>
+          <li>El otro, justo debajo, solo permite dos.</li>
+        </ol>
+        <p class="pair__why">Un solo contador dice cuánto se ha usado y cuánto queda, en lugar de varias reglas.</p>
+        <p class="bp-caption">Pantalla recreada con fines ilustrativos</p>
+      </figcaption>
+    </figure>
+    <h3 class="sub">Cocina llena</h3>
+    <figure class="pair">
+      <div class="pair__screens">
+        <div>
+          <p class="pair__label">Antes</p>
+          <div class="phone phone--before" role="img" aria-label="Pantalla de antes: un aviso de cocina llena bloquea el envío y pide intentarlo más tarde.">
+          <div class="phone__screen">
+            <div class="phone__bar">Restaurante · Mi pedido</div>
+            <div class="phone__list">
+              <div class="m-row"><svg class="m-dish" viewBox="0 0 120 80" aria-hidden="true"><use href="#prato-niguiri"/></svg><div class="m-row__text"><p class="m-name">Niguiri de salmón</p></div><span class="m-small">1×</span></div>
+              <div class="m-row"><svg class="m-dish" viewBox="0 0 120 80" aria-hidden="true"><use href="#prato-temaki"/></svg><div class="m-row__text"><p class="m-name">Temaki de atún</p></div><span class="m-small">1×</span></div>
+              <div class="mark" data-n="1"><div class="m-dialog"><p class="m-big">La cocina está llena</p><p class="m-desc" style="color:#2c2c31">Tu pedido no se ha enviado. Inténtalo de nuevo en un rato.</p><span class="m-btn">Entendido</span></div></div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div>
+          <p class="pair__label pair__label--after">Después</p>
+          <div class="phone phone--after" role="img" aria-label="Pantalla de después: el pedido se recibe y muestra el tiempo estimado.">
+          <div class="phone__screen">
+            <div class="phone__bar">Restaurante · Mi pedido</div>
+            <div class="phone__list">
+              <div class="m-card m-card--pad"><p class="m-big">Pedido recibido ✓</p><p class="m-name" style="margin-top:8px">Tiempo estimado: unos 20 minutos</p><p class="m-desc" style="margin-bottom:0">La cocina está llena, pero el pedido ya está en cola.</p></div>
+              <div class="m-row"><svg class="m-dish" viewBox="0 0 120 80" aria-hidden="true"><use href="#prato-niguiri"/></svg><div class="m-row__text"><p class="m-name">Niguiri de salmón</p></div><span class="m-small">1×</span></div>
+              <div class="m-row"><svg class="m-dish" viewBox="0 0 120 80" aria-hidden="true"><use href="#prato-temaki"/></svg><div class="m-row__text"><p class="m-name">Temaki de atún</p></div><span class="m-small">1×</span></div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+      <figcaption class="pair__caption">
+        <ol class="pair__marks">
+          <li>El aviso bloquea el envío y deja al cliente la tarea de volver a intentarlo.</li>
+        </ol>
+        <p class="pair__why">El pedido entra en cola, y quien pidió sabe cuánto va a esperar.</p>
+        <p class="bp-caption">Pantalla recreada con fines ilustrativos</p>
+      </figcaption>
+    </figure>
+    <h3 class="sub">Restricción alimentaria</h3>
+    <figure class="pair">
+      <div class="pair__screens">
+        <div>
+          <p class="pair__label">Antes</p>
+          <div class="phone phone--before" role="img" aria-label="Pantalla de antes: lista de platos sin ningún aviso de gluten o lactosa.">
+          <div class="phone__screen">
+            <div class="phone__bar">Restaurante · Carta</div>
+            <div class="phone__list">
+              <div class="mark" data-n="1"><div style="display:flex;flex-direction:column;gap:14px"><div class="m-row"><svg class="m-dish" viewBox="0 0 120 80" aria-hidden="true"><use href="#prato-guioza"/></svg><div class="m-row__text"><p class="m-name">Gyozas</p></div></div><div class="m-row"><svg class="m-dish" viewBox="0 0 120 80" aria-hidden="true"><use href="#prato-harumaki"/></svg><div class="m-row__text"><p class="m-name">Rollito primavera</p></div></div><div class="m-row"><svg class="m-dish" viewBox="0 0 120 80" aria-hidden="true"><use href="#prato-temaki"/></svg><div class="m-row__text"><p class="m-name">Temaki de atún con queso crema</p></div></div></div></div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div>
+          <p class="pair__label pair__label--after">Después</p>
+          <div class="phone phone--after" role="img" aria-label="Pantalla de después: filtros por restricción arriba y un aviso en cada plato.">
+          <div class="phone__screen">
+            <div class="phone__bar">Restaurante · Carta</div>
+            <div class="phone__list">
+              <div class="m-chips"><span>Sin gluten</span><span>Sin lactosa</span></div>
+              <div class="m-row"><svg class="m-dish" viewBox="0 0 120 80" aria-hidden="true"><use href="#prato-guioza"/></svg><div class="m-row__text"><p class="m-name">Gyozas</p><div class="m-chips"><span>Contiene gluten</span></div></div></div>
+              <div class="m-row"><svg class="m-dish" viewBox="0 0 120 80" aria-hidden="true"><use href="#prato-harumaki"/></svg><div class="m-row__text"><p class="m-name">Rollito primavera</p><div class="m-chips"><span>Contiene gluten</span></div></div></div>
+              <div class="m-row"><svg class="m-dish" viewBox="0 0 120 80" aria-hidden="true"><use href="#prato-temaki"/></svg><div class="m-row__text"><p class="m-name">Temaki de atún con queso crema</p><div class="m-chips"><span>Contiene lactosa</span></div></div></div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+      <figcaption class="pair__caption">
+        <ol class="pair__marks">
+          <li>Ningún plato informa sobre gluten o lactosa.</li>
+        </ol>
+        <p class="pair__why">El aviso está en cada plato, y el filtro quita lo que la persona no puede comer.</p>
+        <p class="bp-caption">Pantalla recreada con fines ilustrativos</p>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="case-section case-section--band reveal" aria-labelledby="bp">
+    <h2 class="case-title" id="bp">Service blueprint</h2>
+    <p class="lead">Un service blueprint es un mapa del servicio que muestra quién hace qué, delante del cliente y entre bastidores.</p>
+    <figure class="bpd">
+      <table class="svc" role="table">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Carril</th><th role="columnheader" scope="col">Antes</th><th role="columnheader" scope="col">Después</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th role="rowheader" scope="row">Cliente</th><td role="cell" data-label="Antes"><ul><li>Elige</li><li>Controla los límites</li><li>Envía el pedido</li><li>Vuelve a intentarlo</li><li>Sigue el estado</li></ul></td><td role="cell" data-label="Después"><ul><li>Conversa</li><li>Elige</li><li>Come</li></ul></td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Sala</th><td role="cell" data-label="Antes"><ul><li>Sirve</li><li>Resuelve dudas del sitio</li><li>Cobra</li></ul></td><td role="cell" data-label="Después"><ul><li>Presenta el menú</li><li>Registra el pedido en la aplicación del equipo</li></ul></td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Sistema</th><td role="cell" data-label="Antes"><ul><li>Concentra el pedido</li><li>Bloquea el envío con la cocina llena</li><li>Muestra un estado atrasado</li></ul></td><td role="cell" data-label="Después"><ul><li>El sitio pasa a ser apoyo, para consulta</li></ul></td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Cocina</th><td role="cell" data-label="Antes"><ul><li>Recibe el pedido por el sitio y lo prepara</li></ul></td><td role="cell" data-label="Después"><ul><li>Recibe el pedido registrado por el equipo y lo prepara</li></ul></td></tr>
+        </tbody>
+      </table>
+      <p class="bpd__note">En el después, la carta impresa sigue disponible.</p>
+      <figcaption class="bp-caption">Diagrama ilustrativo</figcaption>
+    </figure>
+  </section>
+
+  <section class="case-section reveal" aria-labelledby="auto">
+    <h2 class="case-title" id="auto">¿La automatización aportó algo?</h2>
+    <div class="prose">
+      <p>Los camareros siguen sirviendo, resolviendo dudas del sitio y cobrando. La atención perdió su parte humana, pero el humano vuelve a la hora de pagar.</p>
+      <p>Una noche con la sala llena, la comida tardó y el equipo parecía desbordado para mantener el sistema al día. No noté ninguna mejora frente a antes.</p>
+      <p>Sin saber quién pidió cada plato, el camarero dice el nombre en voz alta, y la sala acaba pareciendo un patio de comidas.</p>
+    </div>
+    <p class="pull">Cuando el proceso no cambia, el trabajo solo cambia de manos: sale del camarero y pasa al cliente.</p>
+    <div class="prose">
+      <p>Mi hipótesis: si la intención es reducir el coste de personal a largo plazo, la frustración puede alejar clientes ya a corto plazo. No conozco el motivo del cambio.</p>
+      <p>Todo cambio pide adaptación. En un lugar que vende experiencia, ese tiempo tiene que ser mucho menor, porque cada mala visita pesa en la decisión de volver. Solo los datos internos de la casa pueden confirmar si hubo mejora.</p>
+    </div>
+  </section>
+
+  <section class="case-section case-section--band reveal" aria-labelledby="est">
+    <h2 class="case-title" id="est">Estrategia</h2>
+    <p class="pull">Quien solo quiere comer pide a domicilio. Quien sale de casa busca algo especial, y la diferencia está en lo que el reparto no puede llevar.</p>
+    <h3 class="sub">El camarero como voz del restaurante</h3>
+    <div class="prose">
+      <p>Conoce a los clientes, es el primero en oír el elogio y la queja y ve dónde se atasca la operación.</p>
+      <p>Las personas cuidan mejor lo que entienden, por eso el equipo necesita conocer su propio impacto y sentirse reconocido. Una atención descuidada puede arruinar un día especial, y una buena atención puede salvar una visita con fallos.</p>
+    </div>
+    <h3 class="sub">Cinco frentes para el equipo</h3>
+    <div class="fronts">
+      <div class="card"><h4>Escucha</h4><p class="card__text">Oír el elogio y la queja y trasladarlos.</p></div>
+      <div class="card"><h4>Propósito</h4><p class="card__text">Saber por qué importa cuidar la mesa.</p></div>
+      <div class="card"><h4>Sala y cocina unidas</h4><p class="card__text">Trabajar como un solo equipo.</p></div>
+      <div class="card"><h4>Reconocimiento</h4><p class="card__text">Que se vea y se valore su impacto.</p></div>
+      <div class="card"><h4>Autonomía</h4><p class="card__text">Poder resolver en el momento.</p></div>
+    </div>
+    <h3 class="sub">Aplicación del camarero (propuesta)</h3>
+    <figure class="pair pair--single">
+      <div class="pair__screens">
+        <div class="phone phone--after" role="img" aria-label="Aplicación del camarero: mesa 4, en el paso 2 de 3, con el pedido y la restricción de cada puesto.">
+          <div class="phone__screen">
+            <div class="phone__bar">Equipo · Mesa 4</div>
+            <div class="phone__list">
+              <div><p class="m-step__name">Paso 2 de 3</p><div class="m-seg"><i class="on"></i><i class="on"></i><i></i></div></div>
+              <div class="m-card m-card--pad"><p class="m-step__name">Puesto 1</p><p class="m-name">Niguiri de salmón</p><p class="m-name">Gyozas</p><div class="m-chips"><span>Sin lactosa</span></div></div>
+              <div class="m-card m-card--pad"><p class="m-step__name">Puesto 2</p><p class="m-name">Temaki de atún</p><div class="m-chips"><span>Sin gluten</span></div></div>
+              <span class="m-btn">Enviar a cocina</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="pair__caption">
+        <p class="pair__why">Cada pedido queda ligado a un puesto, así nadie tiene que decir nombres en voz alta.</p>
+        <p class="bp-caption">Pantalla recreada con fines ilustrativos</p>
+      </figcaption>
+    </figure>
+    <h3 class="sub">Cinco preguntas que marcan el rumbo</h3>
+    <table class="case-table stack" role="table">
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Pregunta</th><th role="columnheader" scope="col">Estrategia</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><td role="cell" data-label="Pregunta">¿Qué problema motivó el sistema?</td><td role="cell" data-label="Estrategia">Diagnosticar antes de elegir la herramienta: coste, errores, demoras o falta de datos piden respuestas distintas</td></tr>
+        <tr role="row"><td role="cell" data-label="Pregunta">¿En qué paso se retrasa el pedido?</td><td role="cell" data-label="Estrategia">Actuar en el pedido, la preparación o la entrega, para que la mesa coma junta</td></tr>
+        <tr role="row"><td role="cell" data-label="Pregunta">¿Cuánto deja cada mesa?</td><td role="cell" data-label="Estrategia">Una forma de crecer para el menú por pasos, otra para la comida rápida de mediodía y otra para la carta</td></tr>
+        <tr role="row"><td role="cell" data-label="Pregunta">¿Cuántos clientes habituales dejaron de volver?</td><td role="cell" data-label="Estrategia">Corregir, escuchar y solo entonces invitar a volver, sin depender de descuentos</td></tr>
+        <tr role="row"><td role="cell" data-label="Pregunta">¿Cuánto tiempo dedica el camarero al sitio?</td><td role="cell" data-label="Estrategia">Cada duda repetida se convierte en una corrección en pantalla, y el camarero vuelve a ser anfitrión</td></tr>
+      </tbody>
+    </table>
+    <h3 class="sub">Tres caminos</h3>
+    <table class="case-table stack" role="table">
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Camino</th><th role="columnheader" scope="col">Ganancia</th><th role="columnheader" scope="col">Riesgo</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><td role="cell" data-label="Camino">Camarero en el centro, con aplicación del equipo</td><td role="cell" data-label="Ganancia">Hospitalidad y datos ordenados</td><td role="cell" data-label="Riesgo">Exige un equipo formado y bien dimensionado</td></tr>
+        <tr role="row"><td role="cell" data-label="Camino">Mixto: móvil en el almuerzo rápido, camarero en el menú por pasos</td><td role="cell" data-label="Ganancia">Agilidad donde la prisa importa</td><td role="cell" data-label="Riesgo">Necesita reglas claras</td></tr>
+        <tr role="row"><td role="cell" data-label="Camino">Pedido solo por el sitio</td><td role="cell" data-label="Ganancia">Menos anotaciones para el equipo</td><td role="cell" data-label="Riesgo">Choca con la propuesta de la casa</td></tr>
+      </tbody>
+    </table>
+    <div class="highlight">
+      <p class="highlight__label">Mi recomendación</p>
+      <p class="card__text">El primer camino para el menú por pasos. El mixto puede funcionar al mediodía, una vez corregidos los problemas críticos.</p>
+    </div>
+    <h3 class="sub">Cuatro límites para cualquier decisión</h3>
+    <ol class="plain">
+      <li>El cliente no asume tareas de la operación.</li>
+      <li>Siempre hay una alternativa humana.</li>
+      <li>La experiencia está a la altura del precio.</li>
+      <li>Todo cambio se prueba en pocas mesas antes de llegar a todas.</li>
+    </ol>
+  </section>
+
+  <section class="case-section reveal" aria-labelledby="med">
+    <h2 class="case-title" id="med">Cómo lo mediría</h2>
+    <p class="lead">Son indicadores propuestos, no resultados.</p>
+    <ul class="plain">
+      <li>Tiempo hasta el primer pedido</li>
+      <li>Diferencia entre el primer y el último plato de la misma mesa</li>
+      <li>Pedidos equivocados o no entregados</li>
+      <li>Llamadas al camarero por culpa del sitio</li>
+      <li>Regreso en 60 días</li>
+    </ul>
+  </section>
+
+  <section class="case-section case-section--band reveal" aria-labelledby="probs">
+    <h2 class="case-title" id="probs">Los 35 problemas</h2>
+    <p class="lead">Tres grupos. Abre cada uno para ver el problema, la gravedad y la recomendación.</p>
+    <details>
+      <summary>Experiencia (UX) <span>15 problemas</span></summary>
+    <table class="case-table stack" role="table">
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="num">N.º</th><th role="columnheader" scope="col">Problema</th><th role="columnheader" scope="col">Gravedad</th><th role="columnheader" scope="col">Recomendación</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><td role="cell" data-label="N.º">1</td><td role="cell" data-label="Problema">El menú por pasos no se podía pedir</td><td role="cell" data-label="Gravedad">Crítica</td><td role="cell" data-label="Recomendación">No publicar el menú incompleto y tener un plan para cuando falle el sitio</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">2</td><td role="cell" data-label="Problema">No se informa de gluten ni lactosa</td><td role="cell" data-label="Gravedad">Crítica</td><td role="cell" data-label="Recomendación">Avisos por plato y filtros por restricción</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">3</td><td role="cell" data-label="Problema">Descripciones contradictorias de ingredientes</td><td role="cell" data-label="Gravedad">Crítica</td><td role="cell" data-label="Recomendación">Un registro único de platos, revisado con la cocina</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">4</td><td role="cell" data-label="Problema">Precio meramente ilustrativo en bebidas</td><td role="cell" data-label="Gravedad">Crítica</td><td role="cell" data-label="Recomendación">Mostrar el precio real de cada opción</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">5</td><td role="cell" data-label="Problema">Carta física no disponible</td><td role="cell" data-label="Gravedad">Alta</td><td role="cell" data-label="Recomendación">No retirar nunca del todo la impresa, mantener el pedido al camarero e introducir los cambios poco a poco</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">6</td><td role="cell" data-label="Problema">Registro por WhatsApp sin explicación</td><td role="cell" data-label="Gravedad">Alta</td><td role="cell" data-label="Recomendación">Avisar al principio y explicar para qué se usa el número</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">7</td><td role="cell" data-label="Problema">Reglas del menú difíciles de entender</td><td role="cell" data-label="Gravedad">Alta</td><td role="cell" data-label="Recomendación">Un solo contador de elecciones</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">8</td><td role="cell" data-label="Problema">Platos sin foto, sin descripción o con texto cortado</td><td role="cell" data-label="Gravedad">Alta</td><td role="cell" data-label="Recomendación">Exigir foto y descripción corta para publicar</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">9</td><td role="cell" data-label="Problema">Menú por pasos como lista casi solo de nombres</td><td role="cell" data-label="Gravedad">Alta</td><td role="cell" data-label="Recomendación">Usar las mismas tarjetas con foto de la carta</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">10</td><td role="cell" data-label="Problema">La cocina llena bloquea el pedido</td><td role="cell" data-label="Gravedad">Alta</td><td role="cell" data-label="Recomendación">Aceptar el pedido e informar el tiempo estimado</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">11</td><td role="cell" data-label="Problema">Extras y opciones que obligan a preguntar</td><td role="cell" data-label="Gravedad">Media</td><td role="cell" data-label="Recomendación">Mostrar precio y sabores en pantalla</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">12</td><td role="cell" data-label="Problema">Promociones confusas</td><td role="cell" data-label="Gravedad">Media</td><td role="cell" data-label="Recomendación">Mostrar cada promoción una vez, con día y horario</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">13</td><td role="cell" data-label="Problema">La mesa no avisa de que la casa está cerrada</td><td role="cell" data-label="Gravedad">Media</td><td role="cell" data-label="Recomendación">El mismo estado de apertura en todas las áreas</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">14</td><td role="cell" data-label="Problema">Nombre dicho en voz alta al entregar</td><td role="cell" data-label="Gravedad">Media</td><td role="cell" data-label="Recomendación">Vincular el pedido al puesto en la mesa</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">15</td><td role="cell" data-label="Problema">Cuenta y pago fuera del sitio</td><td role="cell" data-label="Gravedad">Media</td><td role="cell" data-label="Recomendación">Cuenta parcial por persona y pago con el móvil</td></tr>
+      </tbody>
+    </table>
+    </details>
+    <details>
+      <summary>Interfaz (UI) y accesibilidad <span>15 problemas</span></summary>
+    <table class="case-table stack" role="table">
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="num">N.º</th><th role="columnheader" scope="col">Problema</th><th role="columnheader" scope="col">Gravedad</th><th role="columnheader" scope="col">Recomendación</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><td role="cell" data-label="N.º">16</td><td role="cell" data-label="Problema">Iconos, botones y estados que confunden</td><td role="cell" data-label="Gravedad">Alta</td><td role="cell" data-label="Recomendación">Una señal y un texto para cada estado</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">17</td><td role="cell" data-label="Problema">Contenido tapado, cortado o ilegible</td><td role="cell" data-label="Gravedad">Alta</td><td role="cell" data-label="Recomendación">Reservar espacio para los elementos fijos</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">18</td><td role="cell" data-label="Problema">El sitio cambia de aspecto después de la entrada</td><td role="cell" data-label="Gravedad">Alta</td><td role="cell" data-label="Recomendación">Un único conjunto de componentes</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">19</td><td role="cell" data-label="Problema">Las barras fijas ocupan cerca de un tercio de la pantalla</td><td role="cell" data-label="Gravedad">Alta</td><td role="cell" data-label="Recomendación">Recoger la cabecera al desplazarse</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">20</td><td role="cell" data-label="Problema">Fotos sin un criterio de presentación</td><td role="cell" data-label="Gravedad">Alta</td><td role="cell" data-label="Recomendación">Miniatura en todos los platos, con ampliación al tocar</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">21</td><td role="cell" data-label="Problema">Contraste por debajo del mínimo</td><td role="cell" data-label="Gravedad">Alta</td><td role="cell" data-label="Recomendación">Oscurecer el gris y el dorado usados en textos</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">22</td><td role="cell" data-label="Problema">Tarjetas, letras y colores sin jerarquía</td><td role="cell" data-label="Gravedad">Alta</td><td role="cell" data-label="Recomendación">Un orden de lectura y pocos tamaños de letra</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">23</td><td role="cell" data-label="Problema">Navegación y nombres inconsistentes</td><td role="cell" data-label="Gravedad">Media</td><td role="cell" data-label="Recomendación">“Volver” lleva siempre a la pantalla anterior</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">24</td><td role="cell" data-label="Problema">Pestañas cortadas y con nombres distintos</td><td role="cell" data-label="Gravedad">Media</td><td role="cell" data-label="Recomendación">Nombres cortos e iguales en todas las pantallas</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">25</td><td role="cell" data-label="Problema">Precios sin criterio y sin explicación</td><td role="cell" data-label="Gravedad">Media</td><td role="cell" data-label="Recomendación">Precio actual primero y diferencias explicadas</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">26</td><td role="cell" data-label="Problema">Dos botones de cerrar en el buscador</td><td role="cell" data-label="Gravedad">Media</td><td role="cell" data-label="Recomendación">Un único control</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">27</td><td role="cell" data-label="Problema">Sin adaptación a pantallas grandes</td><td role="cell" data-label="Gravedad">Media</td><td role="cell" data-label="Recomendación">Un diseño que se reorganiza según la pantalla</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">28</td><td role="cell" data-label="Problema">Textos sin revisar</td><td role="cell" data-label="Gravedad">Baja</td><td role="cell" data-label="Recomendación">Un criterio de redacción y revisión antes de publicar</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">29</td><td role="cell" data-label="Problema">El buscador no ayuda cuando no encuentra</td><td role="cell" data-label="Gravedad">Baja</td><td role="cell" data-label="Recomendación">Tolerar erratas y sugerir opciones</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">30</td><td role="cell" data-label="Problema">Un color con demasiados significados</td><td role="cell" data-label="Gravedad">Baja</td><td role="cell" data-label="Recomendación">Reservar el color para la acción principal</td></tr>
+      </tbody>
+    </table>
+    </details>
+    <details>
+      <summary>Fallos técnicos que percibe el cliente <span>5 problemas</span></summary>
+    <table class="case-table stack" role="table">
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="num">N.º</th><th role="columnheader" scope="col">Problema</th><th role="columnheader" scope="col">Gravedad</th><th role="columnheader" scope="col">Recomendación</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><td role="cell" data-label="N.º">31</td><td role="cell" data-label="Problema">Pantalla de error recurrente</td><td role="cell" data-label="Gravedad">Crítica</td><td role="cell" data-label="Recomendación">Corregir la causa, actualizar en segundo plano y avisar al equipo técnico al momento</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">32</td><td role="cell" data-label="Problema">Estado que no sigue a la sala</td><td role="cell" data-label="Gravedad">Alta</td><td role="cell" data-label="Recomendación">Actualizar al salir de la cocina o no mostrarlo</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">33</td><td role="cell" data-label="Problema">Botones sin nombre para lectores de pantalla</td><td role="cell" data-label="Gravedad">Alta</td><td role="cell" data-label="Recomendación">Dar nombre a todos y probar con lector de pantalla</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">34</td><td role="cell" data-label="Problema">“Actualizar” no parece un botón</td><td role="cell" data-label="Gravedad">Media</td><td role="cell" data-label="Recomendación">Darle aspecto de botón y mostrar la hora</td></tr>
+        <tr role="row"><td role="cell" data-label="N.º">35</td><td role="cell" data-label="Problema">Botones de navegación pequeños</td><td role="cell" data-label="Gravedad">Baja</td><td role="cell" data-label="Recomendación">Área táctil de unos 44 × 44 px</td></tr>
+      </tbody>
+    </table>
+    </details>
+  </section>
+
+  <section class="case-section reveal" aria-labelledby="ai">
+    <h2 class="case-title" id="ai">Cómo usé la IA</h2>
+    <div class="grid-2">
+      <div class="card"><h3 class="card__title">Lo que fue mío</h3><ul class="plain"><li>Las visitas y la percepción de los problemas como cliente</li><li>Los criterios y las prioridades</li><li>La visión de servicio</li><li>La revisión del material</li></ul></div>
+      <div class="card"><h3 class="card__title">Lo que hizo la IA</h3><ul class="plain"><li>Apoyo en la revisión del sitio</li><li>Apoyo en las mediciones</li><li>Apoyo en la redacción</li><li>Apoyo en las pantallas ilustrativas, bajo mi dirección</li></ul></div>
+    </div>
+  </section>
+
+  <section class="case-closing reveal" aria-labelledby="fim">
+    <div class="case-closing__inner">
+      <h2 class="case-closing__eyebrow" id="fim">Para cerrar</h2>
+      <p class="case-closing__quote">Que estemos en la era de la tecnología no significa que tenga que estar en todo. Antes conviene preguntar si tiene sentido para el cliente.</p>
+      <div class="case-closing__rule"></div>
+      <p class="case-closing__text">Poner al cliente en el centro no es dejarlo todo en sus manos. Es cuidar de que no tenga que cargar con la operación.</p>
+      <div class="case-closing__links">
+        <a class="btn" href="../index.html#cases">← Todos los casos</a>
+        <a class="btn btn--fill" href="jornada-integrada.html">Siguiente: Jornada Integrada →</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <p>© 2026 Luara Oliveira</p>
+    <p>Diseñado, programado y publicado por mí.</p>
+  </div>
+</footer>
+
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>
