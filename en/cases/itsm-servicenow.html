@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
 <title>User Journey in ITSM — Service Design · Luara Oliveira</title>
-<meta name="description" content="Structuring the user journey in ServiceNow: governance and best practices turning resistance into structured adoption. +20% satisfaction on the internal NPS."/>
+<meta name="description" content="The IT portal existed, but some users preferred email and informal channels. How the work in ServiceNow led to +20% satisfaction on the internal NPS."/>
 <link rel="canonical" href="https://luara.work/en/cases/itsm-servicenow.html"/>
 
 <link rel="alternate" hreflang="pt-BR" href="https://luara.work/cases/itsm-servicenow.html"/>
@@ -16,7 +16,7 @@
 <meta property="og:type" content="article"/>
 <meta property="og:locale" content="en_US"/>
 <meta property="og:title" content="User Journey in ITSM — Service Design"/>
-<meta property="og:description" content="Governance and best practices turning resistance into structured adoption. +20% satisfaction on the internal NPS."/>
+<meta property="og:description" content="The IT portal existed, but some users preferred email and informal channels. How the work in ServiceNow led to +20% satisfaction on the internal NPS."/>
 <meta property="og:image" content="https://luara.work/assets/og-image.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
 
@@ -40,29 +40,6 @@
   --nav-bg:rgba(8,28,26,.86); --grid-rgb:77,184,168;
   --serif:'Playfair Display',Georgia,serif;
 }
-/* Camadas (sistema / usuário / processo) */
-.layers { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-.layer { background:var(--bg-card); border:1px solid var(--line-soft); border-top:2px solid var(--accent-primary); border-radius:var(--radius); padding:24px 26px; }
-.layer__tag { font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-secondary); margin-bottom:10px; }
-.layer__title { font-family:var(--serif); font-size:20px; color:var(--text-primary); margin-bottom:8px; }
-.layer__text { font-size:14px; color:var(--text-body); line-height:1.6; }
-/* Pontos de atrito */
-.friction-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; background:var(--line-soft); border:1px solid var(--line-soft); border-radius:var(--radius); overflow:hidden; }
-.friction { background:var(--bg-card); padding:22px 24px; }
-.friction__n { font-family:var(--mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-secondary); margin-bottom:10px; }
-.friction__t { font-size:14px; color:var(--text-body); line-height:1.6; }
-/* Ciclo */
-.loop { background:var(--bg-card); border:1px solid var(--line-soft); border-radius:var(--radius); padding:36px 38px; text-align:center; }
-.loop__icon { width:52px; height:52px; border:2px solid var(--accent-primary); border-radius:50%; border-top-color:transparent; margin:0 auto 22px; }
-.loop__title { font-family:var(--serif); font-size:22px; color:var(--text-primary); margin-bottom:14px; }
-.loop__desc { font-size:15px; color:var(--text-body); line-height:1.7; max-width:60ch; margin:0 auto; }
-/* Impacto */
-.imp-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
-.imp { background:var(--bg-card); border:1px solid var(--line-soft); border-radius:var(--radius); padding:26px; }
-.imp__n { font-family:var(--serif); font-weight:600; font-size:42px; line-height:1; color:var(--accent-primary); margin-bottom:14px; }
-.imp__l { font-size:13px; color:var(--text-body); line-height:1.6; }
-.imp--wide { grid-column:1 / -1; display:grid; grid-template-columns:1fr 1fr; gap:30px; }
-@media (max-width:760px){ .layers{grid-template-columns:1fr} .friction-grid{grid-template-columns:1fr} .imp-grid{grid-template-columns:1fr 1fr} .imp--wide{grid-template-columns:1fr} }
 </style>
 <script type="application/ld+json">
 {
@@ -112,175 +89,95 @@
       <span class="case-hero__track">Service Design · ITSM</span>
     </div>
     <h1 class="case-hero__title">User journey <em>in ITSM</em></h1>
-    <p class="case-hero__lead">ServiceNow as a platform for transforming the service experience — governance and best practices turning resistance into structured, lasting adoption.</p>
     <div class="case-hero__tags tags" aria-label="Disciplines covered">
       <span class="tag">ServiceNow</span><span class="tag">ITIL</span><span class="tag">Change Management</span><span class="tag">EX</span><span class="tag">Governance</span><span class="tag">Automation</span>
     </div>
-    <div class="case-meta">
-      <div class="case-meta__item"><p class="case-meta__label">Sector</p><p class="case-meta__value">Corporate /<br>Internal product</p></div>
-      <div class="case-meta__item"><p class="case-meta__label">Platform</p><p class="case-meta__value">ServiceNow ITSM<br>ITIL framework</p></div>
-      <div class="case-meta__item"><p class="case-meta__label">Scope</p><p class="case-meta__value">Technical, strategic<br>and managerial</p></div>
-      <div class="case-meta__item"><p class="case-meta__label">Key result</p><p class="case-meta__value">Internal NPS<br><strong>+20% satisfaction</strong></p></div>
-    </div>
+    <dl class="case-summary">
+      <div class="case-summary__row"><dt>Problem</dt><dd>The IT portal existed, but some users preferred email and informal channels.</dd></div>
+      <div class="case-summary__row"><dt>My role</dt><dd>Responsible for all six workstreams, from mapping to change management</dd></div>
+      <div class="case-summary__row"><dt>Duration</dt><dd>About 1 year</dd></div>
+      <div class="case-summary__row"><dt>Scale</dt><dd>About 16,000 users and 350 resolver groups (L1, L2 and L3)</dd></div>
+      <div class="case-summary__row case-summary__row--result"><dt>Result</dt><dd>+20% satisfaction on the internal NPS</dd></div>
+    </dl>
   </header>
 
-  <!-- ── CONTEXTO ── -->
   <section class="case-section reveal" aria-labelledby="ctx">
-    <p class="case-eyebrow">Context</p>
-    <h2 class="case-title" id="ctx">A robust platform. <em>Underused.</em></h2>
-    <div class="prose">
-      <p>ServiceNow was implemented. The processes existed. The service catalog was structured. The governance guidelines followed the best practices of the IT service management framework. And yet, users weren't operating the system as they should — or simply weren't using it at all.</p>
-      <p>The problem wasn't the tool. It was the distance between the user and the service: templates that didn't speak to real problems, a taxonomy disconnected from the everyday vocabulary of whoever needed to open a ticket, and the diffuse perception that bypassing the portal was more efficient than using it correctly.</p>
-      <p>In a large corporate environment, that distance has a measurable cost: misclassified tickets, cascading reassignments, recurring reopenings, inflated handling times and support teams overloaded with triage that should have been resolved at the source.</p>
-    </div>
-    <p class="pull">“The user wasn't resisting the system. They were resisting the friction the system imposed — and were unaware of the cost that resistance created for everyone.”</p>
-    <div class="prose">
-      <p>The project was born of the need to invert that equation — not just technically, but through the lens of experience and governance. To make ServiceNow a portal users would <strong>choose</strong> to use, understanding why it mattered for them and for the organization.</p>
-    </div>
+    <h2 class="case-title" id="ctx">Context</h2>
+    <div class="prose"><p>ServiceNow was already in place at a large energy company, but it was underused. Anyone opening a ticket had to guess the right template. When they guessed wrong, the ticket moved from one group to another, got delayed and was sometimes reopened.</p></div>
   </section>
 
-  <!-- ── DIAGNÓSTICO ── -->
-  <section class="case-section case-section--band reveal" aria-labelledby="diag">
-    <p class="case-eyebrow">Diagnosis</p>
-    <h2 class="case-title" id="diag">Where the <em>friction</em> was</h2>
-    <p class="prose" style="margin-bottom:30px">The starting point was to map the real friction points in the journey — not assuming the problem a priori, but systematically identifying where behavior deviated from the expected flow and the operational consequences of that deviation.</p>
-    <div class="friction-grid">
-      <div class="friction"><p class="friction__n">Friction point 01</p><p class="friction__t">Tickets opened with the wrong templates, generating successive reassignments and prolonging resolution time, with direct impact on SLAs.</p></div>
-      <div class="friction"><p class="friction__n">Friction point 02</p><p class="friction__t">Low portal adherence: users preferred direct contact by email or informal channels, bypassing the structured flow and compromising traceability and governance.</p></div>
-      <div class="friction"><p class="friction__n">Friction point 03</p><p class="friction__t">Recurring reopenings — a symptom of service delivered without effective resolution, often caused by imprecise triage from the moment of opening.</p></div>
-      <div class="friction"><p class="friction__n">Friction point 04</p><p class="friction__t">No match between the user's natural vocabulary and the system's taxonomy. Users couldn't name their problem in the portal's terms.</p></div>
-      <div class="friction"><p class="friction__n">Friction point 05</p><p class="friction__t">Templates with excessive fields or misaligned with the real process, increasing friction at opening and contributing to abandonment or inadequate completion.</p></div>
-      <div class="friction"><p class="friction__n">Friction point 06</p><p class="friction__t">A lack of awareness of the ITSM process logic: how tickets are routed, the impact of correct classification, and the role of each stage in resolution.</p></div>
-    </div>
-    <p class="prose" style="margin-top:28px">The diagnosis showed that friction wasn't concentrated in a single point, but distributed across the whole experience of opening and following up — from the user's initial intent through to effective resolution and a quality close.</p>
+  <section class="case-section case-section--band reveal" aria-labelledby="find">
+    <h2 class="case-title" id="find">What I found</h2>
+    <div class="prose"><p>Users described the problem in their own words, and the system answered in IT’s. Templates had too many fields, and few people knew what happened after they opened a ticket.</p></div>
   </section>
 
-  <!-- ── ABORDAGEM ── -->
-  <section class="case-section reveal" aria-labelledby="abord">
-    <p class="case-eyebrow">Approach</p>
-    <h2 class="case-title" id="abord">Adoption isn't imposed. <em>It's structured.</em></h2>
-    <p class="prose" style="margin-bottom:30px">The core hypothesis was that sustained adoption requires simultaneous intervention across three layers. Acting on just one would produce partial, unsustainable results.</p>
-    <div class="layers">
-      <div class="layer"><p class="layer__tag">Layer 01</p><p class="layer__title">System</p><p class="layer__text">Structure, templates and automation. Making the correct path genuinely easier to follow.</p></div>
-      <div class="layer"><p class="layer__tag">Layer 02</p><p class="layer__title">User</p><p class="layer__text">Understanding, behavior and autonomy. Clarity on why the new path is better than the shortcut.</p></div>
-      <div class="layer"><p class="layer__tag">Layer 03</p><p class="layer__title">Process</p><p class="layer__text">Flow, governance and service-management best practices, aligned with the organization's requirements.</p></div>
-    </div>
-    <p class="pull pull--center" style="margin-top:40px">“No behavior change holds without clarity on why the new path is better than the shortcut — and without the system making that path genuinely easier to follow.”<span class="pull__rule"></span></p>
-  </section>
-
-  <!-- ── INICIATIVAS ── -->
-  <section class="case-section case-section--band reveal" aria-labelledby="init">
-    <p class="case-eyebrow">Initiatives</p>
-    <h2 class="case-title" id="init">The pillars <em>of execution</em></h2>
-    <div style="margin-top:8px">
-      <div class="pillar">
-        <div class="pillar__num">01</div>
+  <section class="case-section reveal" aria-labelledby="do">
+    <h2 class="case-title" id="do">What I did</h2>
+    <ol class="pillar-list">
+      <li class="pillar">
+        <span class="pillar__num" aria-hidden="true">1</span>
         <div>
-          <h3 class="pillar__title">Behavioral analysis and semantic mapping</h3>
-          <p class="pillar__text">The research revealed a consistent pattern: on reaching the portal, users wanted to type the problem in their own words and find the template from there, without knowing the system's taxonomy. That insight underpinned the semantic mapping — gathering the expressions and linguistic variations used to describe each category, linked directly to the corresponding templates. The result was a facilitation layer that removed the dependency on prior knowledge of the catalog structure.</p>
-          <div class="pillar__tags tags"><span class="tag">User Behavior</span><span class="tag">System Structure</span></div>
+          <h3 class="pillar__title">Language</h3>
+          <p class="pillar__text">I analyzed user behavior and linked their words to the right templates.</p>
         </div>
-      </div>
-      <div class="pillar">
-        <div class="pillar__num">02</div>
+      </li>
+      <li class="pillar">
+        <span class="pillar__num" aria-hidden="true">2</span>
         <div>
-          <h3 class="pillar__title">Template restructuring and rationalization</h3>
-          <p class="pillar__text">A complete audit of the catalog, reviewing each template for adherence to the real process and quality of completion. Redundant fields, out-of-scope questions and steps that created friction without adding value were eliminated. The rationalization reduced opening time, lowered classification errors and increased the completeness of information delivered to the teams.</p>
-          <div class="pillar__tags tags"><span class="tag">Service Catalog</span><span class="tag">ITIL Governance</span></div>
+          <h3 class="pillar__title">Templates</h3>
+          <p class="pillar__text">I reviewed the catalog and removed fields and steps that did not help resolve the request.</p>
         </div>
-      </div>
-      <div class="pillar">
-        <div class="pillar__num">03</div>
+      </li>
+      <li class="pillar">
+        <span class="pillar__num" aria-hidden="true">3</span>
         <div>
-          <h3 class="pillar__title">Process automation and platform integration</h3>
-          <p class="pillar__text">Mapping and automating high-volume flows — incidents and requests of varying complexity — to reduce resolution time and ensure consistency. An essential part was mapping external platforms to integrate with ServiceNow: the integration with SailPoint IdentityIQ (IIQ), for example, automated identity and access tickets, eliminating manual steps. Prioritization followed volume, criticality and SLA impact.</p>
-          <div class="pillar__tags tags"><span class="tag">Automation</span><span class="tag">Systems Integration</span><span class="tag">Operational Efficiency</span></div>
+          <h3 class="pillar__title">Automation</h3>
+          <p class="pillar__text">I automated high-volume flows and integrated platforms, such as SailPoint IIQ for identity and access tickets.</p>
         </div>
-      </div>
-      <div class="pillar">
-        <div class="pillar__num">04</div>
+      </li>
+      <li class="pillar">
+        <span class="pillar__num" aria-hidden="true">4</span>
         <div>
-          <h3 class="pillar__title">Education, communication and change management program</h3>
-          <p class="pillar__text">A structured internal communication and change-management program — targeted campaigns, email communications, support materials and usage guides. The strategy went beyond “how to use it”: it explained the logic of the ITSM process, the impact of correct classification on handling time, and the consequences of bypassing the flow. Making the logic visible to the end user was a condition for the behavior change to hold.</p>
-          <div class="pillar__tags tags"><span class="tag">Change Management</span><span class="tag">Internal Communication</span></div>
+          <h3 class="pillar__title">Change</h3>
+          <p class="pillar__text">I ran campaigns, guides and materials explaining how a ticket works.</p>
         </div>
-      </div>
-      <div class="pillar">
-        <div class="pillar__num">05</div>
+      </li>
+      <li class="pillar">
+        <span class="pillar__num" aria-hidden="true">5</span>
         <div>
-          <h3 class="pillar__title">Supplier enablement</h3>
-          <p class="pillar__text">Training the supplier teams responsible for service delivery, ensuring that improvements in the opening journey were matched by the quality and consistency of the support provided. Adoption only consolidates when both ends of the journey operate with the same understanding.</p>
-          <div class="pillar__tags tags"><span class="tag">Enablement</span><span class="tag">Supplier Governance</span></div>
+          <h3 class="pillar__title">Vendors</h3>
+          <p class="pillar__text">I trained the support teams, so the improvement also happened on the other side of the ticket.</p>
         </div>
-      </div>
-      <div class="pillar">
-        <div class="pillar__num">06</div>
+      </li>
+      <li class="pillar">
+        <span class="pillar__num" aria-hidden="true">6</span>
         <div>
-          <h3 class="pillar__title">Knowledge base expansion</h3>
-          <p class="pillar__text">Structuring the knowledge base as permanent journey infrastructure — not a peripheral resource, but a support layer available in any phase. Articles, technical documentation by category and self-service materials made users progressively more autonomous, reducing the dependency on direct contact with support.</p>
-          <div class="pillar__tags tags"><span class="tag">Knowledge Management</span><span class="tag">Self-Service</span></div>
+          <h3 class="pillar__title">Knowledge</h3>
+          <p class="pillar__text">I was responsible for managing the expansion of the knowledge base and self-service.</p>
         </div>
-      </div>
-    </div>
+      </li>
+    </ol>
   </section>
 
-  <!-- ── SUSTENTAÇÃO ── -->
-  <section class="case-section reveal" aria-labelledby="sust">
-    <p class="case-eyebrow">Sustaining</p>
-    <h2 class="case-title" id="sust">Not a project. <em>A process.</em></h2>
-    <p class="prose" style="margin-bottom:30px">One of the most common risks in adoption initiatives is treating change as an event: something that happens, produces results and is closed out. The logic here was structurally different.</p>
-    <div class="loop">
-      <div class="loop__icon" aria-hidden="true"></div>
-      <h3 class="loop__title">Continuous improvement cycle</h3>
-      <p class="loop__desc">From the first changes onward, a systematic cycle of monitoring and adjustment was established — tracking usage metrics, identifying new friction points and revising templates, automations and materials as user behavior evolved. That cycle remains active, embedded in the portal's management routine.</p>
-    </div>
-    <p class="prose" style="margin-top:28px">Sustaining turns a one-off result into operational maturity. What began as an intervention became institutionalized practice — and it's that distinction that defines a real process transformation.</p>
+  <section class="case-section case-section--band reveal" aria-labelledby="prio">
+    <h2 class="case-title" id="prio">How I prioritized</h2>
+    <div class="prose"><p>By volume, criticality and SLA impact.</p></div>
   </section>
 
-  <!-- ── IMPACTO ── -->
-  <section class="case-section case-section--band reveal" aria-labelledby="imp">
-    <p class="case-eyebrow">Impact</p>
-    <h2 class="case-title" id="imp">What <em>changed</em></h2>
-    <div class="imp-grid">
-      <div class="imp"><div class="imp__n">+20%</div><p class="imp__l">satisfaction on the internal NPS, measuring users' perception of support quality and the portal experience.</p></div>
-      <div class="imp"><div class="imp__n">↑</div><p class="imp__l">A measurable increase in adherence to ServiceNow as the official channel for opening and tracking tickets.</p></div>
-      <div class="imp"><div class="imp__n">↓</div><p class="imp__l">A reduction in average handling time, with a drop in reassignment volume and reopenings due to incomplete resolution.</p></div>
-      <div class="imp"><div class="imp__n">↓</div><p class="imp__l">A reduction in tickets misclassified at opening, with improved routing accuracy and information completeness.</p></div>
-      <div class="imp imp--wide">
-        <p style="font-size:16px;color:var(--text-primary);line-height:1.7">Beyond the quantitative indicators, the most relevant transformation was structural: the portal stopped being perceived as a bureaucratic requirement and came to be recognized as the most efficient path to solving a problem — which is, in essence, the goal of any successful adoption initiative.</p>
-        <p class="imp__l" style="align-self:center">Support teams with more precise triage, users with greater operational autonomy, and a service process with more predictability and traceability from opening to close.</p>
-      </div>
-    </div>
+  <section class="case-section reveal" aria-labelledby="chg">
+    <h2 class="case-title" id="chg">What changed</h2>
+    <div class="prose"><p>Satisfaction on the internal NPS rose 20%. We also saw more portal use and fewer reassignments, reopenings and misclassified tickets.</p></div>
   </section>
 
-  <!-- ── APRENDIZADO ── -->
-  <section class="case-section reveal" aria-labelledby="apr">
-    <p class="case-eyebrow">Learnings</p>
-    <h2 class="case-title" id="apr">What the project <em>consolidated</em></h2>
-    <div class="highlight">
-      <ul>
-        <li><span class="mk">i.</span><span>Adoption is a design and governance problem, not just a training one. Enabling the user without simplifying the system and structuring the process produces effort with no lasting result — the three dimensions have to be integrated.</span></li>
-        <li><span class="mk">ii.</span><span>The user's language is project data, not an implementation detail. A technically correct template with unfamiliar terminology still produces friction and error. The behavioral mapping started from how the user thinks, not from how the system is organized.</span></li>
-        <li><span class="mk">iii.</span><span>Process transformation requires action on both ends of the journey. Improving the experience of those who open tickets without enabling those who receive them is intervening in half the system.</span></li>
-        <li><span class="mk">iv.</span><span>Automation without integration mapping is incomplete automation. Identifying external platforms to connect (such as SailPoint IIQ) was a condition for generating real impact, not just shifting manual work.</span></li>
-        <li><span class="mk">v.</span><span>A sustainable result requires infrastructure for listening and continuous review. The monitoring cycle ensured the improvements stayed relevant as the environment evolved.</span></li>
-      </ul>
-    </div>
+  <section class="case-section case-section--band reveal" aria-labelledby="learn">
+    <h2 class="case-title" id="learn">What I learned</h2>
+    <div class="prose"><p>Training people on a confusing system doesn’t solve it. Adoption came when the portal started speaking its users’ language and the people handling tickets changed too.</p></div>
   </section>
 
-  <!-- ── FECHAMENTO ── -->
-  <section class="case-closing reveal" aria-labelledby="fim">
-    <div class="case-closing__inner">
-      <h2 class="case-closing__eyebrow" id="fim">Synthesis</h2>
-      <p class="case-closing__quote">Sustained adoption doesn't come from an imposed system, but from a system the user chooses to use because they understand it, and because the right path is the easiest one.</p>
-      <div class="case-closing__rule"></div>
-      <p class="case-closing__text">Service Design in ITSM is, in the end, the work of aligning system, user and process until governance and experience point to the same place.</p>
-      <div class="case-closing__links">
-        <a class="btn" href="../index.html#cases">← All cases</a>
-        <a class="btn btn--fill" href="jornada-integrada.html">Next: Integrated Journey →</a>
-      </div>
-    </div>
-  </section>
+  <nav class="case-next" aria-label="End of case">
+    <a class="btn" href="../index.html#cases">← All cases</a>
+    <a class="btn btn--fill" href="felines.html">Next: Felines →</a>
+  </nav>
 
 </main>
 
