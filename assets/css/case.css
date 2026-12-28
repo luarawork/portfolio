@@ -143,7 +143,7 @@
 
 /* ---- Tabela ---------------------------------------------------------------- */
 .case-table { width: 100%; border-collapse: collapse; background: var(--bg-card); border: 1px solid var(--line-soft); border-radius: var(--radius); overflow: hidden; }
-.case-table th { background: var(--bg-hover); font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-secondary); padding: 14px 20px; text-align: left; font-weight: 500; }
+.case-table th { background: var(--bg-hover); font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-primary); padding: 14px 20px; text-align: left; font-weight: 500; }
 .case-table td { padding: 16px 20px; border-top: 1px solid var(--line-hair); font-size: 14.5px; color: var(--text-body); line-height: 1.55; vertical-align: top; }
 .case-table td:first-child { color: var(--text-primary); font-weight: 500; white-space: nowrap; }
 
@@ -174,6 +174,10 @@
 /* ---- Responsivo ------------------------------------------------------------ */
 @media (max-width: 760px) {
   .case-summary__row { grid-template-columns: 1fr; gap: 4px; }
+  /* tabelas: cabem na tela; se ainda assim passarem, rolam na própria caixa */
+  .case-table { display: block; overflow-x: auto; }
+  .case-table th, .case-table td { padding: 12px 10px; }
+  .case-table td:first-child { white-space: normal; }
   .lead-cols { grid-template-columns: 1fr; gap: 18px; }
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
   .metric--hero { grid-template-columns: 1fr; gap: 20px; }
